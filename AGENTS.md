@@ -1,7 +1,9 @@
-# Geliştirme kuralları
+# Development rules
 
-Başlamadan önce Git geçmişini, yerel değişiklikleri, ilgili kaynak bölümünü ve roadmap kabul ölçütünü incele. Birbiriyle doğrudan ilişkili kod, test ve belge değişikliklerini birlikte doğrula. Her anlamlı adım bittiğinde İngilizce Conventional Commits mesajıyla commit oluştur. Geçici çıktıları ve gizli bilgileri dışarıda tut.
+Review the Git history, local changes, relevant source section and roadmap acceptance criteria before starting. Verify directly related code, tests and documentation together. Commit each completed, meaningful change with a concise English Conventional Commits message. Exclude temporary output and secrets.
 
-Büyük işleri ayrı branch üzerinde ilerlet. PR öncesinde ilgili test ve build sonuçlarını kaydet. Branch korumasına uy, ayrıntılı geçmişi koru. Kullanıcı talebi veya repo politikası dışında geçmişi yeniden yazma.
+Use a dedicated branch for substantial development. Record relevant test and build results before opening a pull request. Respect branch protections and preserve the detailed commit history. Rewriting history requires an explicit user request or repository policy.
 
-Format davranışı değişiyorsa önce ddm-spec kararına, ardından ddm-conformance vakasına bağlantı ver. PR içinde etkilenen hedefleri, sürümleri ve kanıtları belirt. Açık soruları karar kaydına taşı.
+For a change to format behavior, link the decision in ddm-spec and the corresponding case in ddm-conformance. In the pull request, identify affected targets and versions, and provide the evidence for the change. Record unresolved questions in the decision log.
+
+For runtime changes, name the stage that owns the behavior: file inspection, dependency resolution, verification, authorization or execution. Provide the input and observable result that distinguish the change. For example, a denial test should record how many times the host operation was called. A passing result requires zero calls.

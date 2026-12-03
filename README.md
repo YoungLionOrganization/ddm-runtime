@@ -1,10 +1,17 @@
-# ddm-runtime
+# DDM Runtime
 
-Fonksiyon metadata’sını doğrulayan, DDM-IR yükleyen ve açık çağrıyla çalıştıran runtime’ın sahibidir.
+DDM can store a reference to a function alongside ordinary data. Opening a record containing that reference should let a reader inspect the function's identity, signature and dependencies. Running the function requires a separate call, an authorized implementation and a resource budget.
 
-İlk teslim belgelemedir. Uygulama ve test sonuçları henüz yayımlanmadı.
+This repository owns the proposed Function Registry and dependency-resolution behavior, DDM intermediate representation (DDM-IR) verifier and execution engine. It currently contains design documents. No runtime binary, public execution API or conformance results have been released here.
 
-- [Repo hedefleri ve kabul ölçütleri](ROADMAP.md)
-- [Teknik dayanaklar](DESIGN.md)
-- [Çalışma kuralları](AGENTS.md)
-- [Program yol haritası](https://github.com/YoungLionOrganization/ddm-spec/blob/main/ROADMAP-PROGRAM.md)
+## How a call would work
+
+Consider a record that refers to an integer function named `add`. Opening the record exposes the reference. An application that chooses to call it resolves the bound identity and version, selects an implementation allowed by host policy, and checks its code and argument types. With the draft arithmetic rules, a verified call that adds `UINT(255)` and `UINT(1)` returns the logical value `UINT(256)`. The stored width of the first argument does not constrain the result. The examples in the design are proposals pending decisions on instruction encoding and execution policy.
+
+## Where to start
+
+- Read the [technical design](DESIGN.md) for registry fields, function references, closure captures and DDM-IR semantics.
+- See the [runtime roadmap](ROADMAP.md) for milestones, proposed test cases and the evidence required for a release.
+- Use the [contribution instructions](AGENTS.md) when changing a runtime contract.
+
+The shared format specification owns wire-level decisions. The core reader owns parsing, and the conformance repository owns reusable test vectors. Runtime development is Phase 10 of the program. Early specification work defines how a reader can preserve and inspect function metadata before a runtime is available. [Program roadmap](https://github.com/YoungLionOrganization/ddm-spec/blob/main/ROADMAP-PROGRAM.md) · [Core reader](https://github.com/YoungLionOrganization/ddm-core) · [Conformance suite](https://github.com/YoungLionOrganization/ddm-conformance)
