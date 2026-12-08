@@ -1,0 +1,21 @@
+{
+  "audit_date": "2026-12-08",
+  "runtime_baseline": "81cf3e410e6fc3139447df79b02c6470bf441af6c691eb9b097a6e21ac10f3f4",
+  "spec_reference": "d6da56d4c15e3739cd647eef85d017a6f85b5d0333fe6628e417b7b496ca6a48",
+  "core_reference": "b95daa55d08c99e1d4849cb1b823a19d7fcb9f7e2965c090649ff1f1f4288e28",
+  "conformance_reference": "1bb6d6289663c4ead147676347944ace490ae85e0de32af05a6b476f18b1d9f1",
+  "db_reference": "831e5607fe5bc0faf3261587274317f4e502b1ea76921cdde8d0a01cc7e44a6f",
+  "baseline_source_files": 0,
+  "baseline_build_files": 0,
+  "baseline_test_files": 0,
+  "architecture_sections": 20,
+  "groups": 47,
+  "roadmap_items": 432,
+  "checked_documentation_or_mapping": 24,
+  "open_runtime_decisions": 41,
+  "legacy_proposed_fixtures": 16,
+  "new_wire_approval": false,
+  "new_runtime_implementation": false,
+  "new_test_execution": false,
+  "release_claim": false
+}

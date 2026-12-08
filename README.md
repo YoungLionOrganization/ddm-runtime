@@ -10,8 +10,9 @@ Consider a record that refers to an integer function named `add`. Opening the re
 
 ## Where to start
 
+- Read the [master runtime architecture](ARCHITECTURE.md) and [open decisions](docs/OPEN-DECISIONS.md).
 - Read the [technical design](DESIGN.md) for registry fields, function references, closure captures and DDM-IR semantics.
-- See the [runtime roadmap](ROADMAP.md) for milestones, proposed test cases and the evidence required for a release.
+- See the [granular runtime roadmap with exact architecture line ranges](ROADMAP.md) for milestones, proposed test cases and the evidence required for a release.
 - Use the [contribution instructions](AGENTS.md) when changing a runtime contract.
 
 The shared format specification owns wire-level decisions. The core reader owns parsing, and the conformance repository owns reusable test vectors. Runtime development is Phase 10 of the program. Early specification work defines how a reader can preserve and inspect function metadata before a runtime is available. [Program roadmap](https://github.com/YoungLionOrganization/ddm-spec/blob/main/ROADMAP-PROGRAM.md) · [Core reader](https://github.com/YoungLionOrganization/ddm-core) · [Conformance suite](https://github.com/YoungLionOrganization/ddm-conformance)

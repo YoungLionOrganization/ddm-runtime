@@ -1,66 +1,531 @@
-# Runtime roadmap
+# DDM Runtime — Granular Engineering Roadmap
 
-The runtime owns function metadata validation, DDM-IR verification and explicitly authorized execution. All milestones are planned. The case names below identify proposed fixtures in this document. They become release evidence once the specification decisions, versioned fixtures, runner and results are linked.
+Baseline `81cf3e410e6fc3139447df79b02c6470bf441af6c691eb9b097a6e21ac10f3f4`. [Architecture](ARCHITECTURE.md) · [Open runtime decisions](docs/OPEN-DECISIONS.md) · [Legacy roadmap](docs/ROADMAP-LEGACY.md).
 
-The first three milestones preserve the original delivery order. A core reader can expose a FunctionRef before an interpreter exists. The first executable target proposed here is a small DDM-IR implementation with integer arithmetic and control flow. Further implementation kinds depend on their own verification and authorization contracts.
+## Agent rules
 
-## 1. Inspect declarations and resolve references
+- Stable hierarchical IDs; never renumber. Checked means baseline documentation/fixture definition/mapping only; all implementation tasks open. Parent checked only when all descendants checked.
+- Read [shared architecture preamble](ARCHITECTURE.md#L1-L50) once, then selected linked line ranges and relevant ancestor/dependency rules; do not load entire historical design by default.
+- Prioritize R0 → R1 → R2 → R3 → R4 → R5 → R6. Each gate requires actual independent evidence; optional targets never bypass verification/authorization.
+- Record reviewed RTD/spec rule, exact versions, expected bytes/results, actual test and host/resource counters before checking. No fictitious allocation, execution or release evidence.
+- Incremental English Conventional Commits; after architecture edits run `python3 tools/sync_roadmap_refs.py` and `python3 tools/sync_roadmap_refs.py --check`. Parent link covers own contract only.
 
-**Inputs.** The core reader supplies parsed Function Registry and Dependency Registry entries, the enclosing document identity and a FunctionRef. The metadata contract depends on the specification's framing, version and feature rules.
+## 1. Governance, component architecture and delivery gates
 
-**Work.** Preserve identity and version constraints, parameter and return types, implementation descriptors, required capabilities, dependency descriptors and closure captures. Make inspection available without execution. Report structural faults separately from the inability to satisfy a dependency at call time. Resolve executable dependencies only during explicit preparation against a caller-supplied catalog. Surface the identity of each unresolved mandatory dependency.
+- [ ] 1.1 Authority, delivery scope and versioning — [Architecture L55–L57](ARCHITECTURE.md#L55-L57)
+  - [x] 1.1.1 Record documentation-only baseline — baseline documentation/mapping — [Architecture L59–L63](ARCHITECTURE.md#L59-L63)
+  - [x] 1.1.2 Preserve historical milestones and requirements — baseline documentation/mapping — [Architecture L65–L69](ARCHITECTURE.md#L65-L69)
+  - [ ] 1.1.3 Define runtime capability manifest — [Architecture L71–L75](ARCHITECTURE.md#L71-L75)
+  - [ ] 1.1.4 Define independent version namespaces — [Architecture L77–L81](ARCHITECTURE.md#L77-L81)
+  - [ ] 1.1.5 Define approval and compatibility protocol — [Architecture L83–L87](ARCHITECTURE.md#L83-L87)
+  - [ ] 1.1.6 Define evidence stages — [Architecture L89–L93](ARCHITECTURE.md#L89-L93)
 
-| Proposed fixture | Observable acceptance condition |
-| --- | --- |
-| `inspect-reference` | Opening a record and listing its referenced function's signature results in zero invocation, host resolver, module-loader and download calls. |
-| `missing-dependency` | An explicit preparation request against an empty catalog reports the requested dependency identity and constraint. The function body is never entered. |
-| `incompatible-implementation` | A descriptor that only offers a native implementation for a different ABI or architecture stays inspectable. Its call cannot be prepared on this host. |
-| `ambiguous-function-id` | Two entries that violate the chosen registry uniqueness rule produce a structural diagnostic identifying the conflicting key. |
+- [ ] 1.2 Module architecture and build — [Architecture L95–L97](ARCHITECTURE.md#L95-L97)
+  - [ ] 1.2.1 Create build and installed package skeleton — [Architecture L99–L103](ARCHITECTURE.md#L99-L103)
+  - [ ] 1.2.2 Define module boundaries — [Architecture L105–L109](ARCHITECTURE.md#L105-L109)
+  - [ ] 1.2.3 Define public status and diagnostic model — [Architecture L111–L115](ARCHITECTURE.md#L111-L115)
+  - [ ] 1.2.4 Implement version and capability reporting — [Architecture L117–L121](ARCHITECTURE.md#L117-L121)
+  - [ ] 1.2.5 Define immutable verified artifact ownership — [Architecture L123–L127](ARCHITECTURE.md#L123-L127)
+  - [ ] 1.2.6 Establish incremental CI — [Architecture L129–L133](ARCHITECTURE.md#L129-L133)
 
-**Exit evidence.** Publish one valid metadata fixture and its decoded summary, at least one negative fixture, reader and schema revisions, a resolver trace and zero-call counters for file inspection. Link decisions on identity scope, version binding and dependency matching.
+- [ ] 1.3 Delivery gates — [Architecture L135–L137](ARCHITECTURE.md#L135-L137)
+  - [ ] 1.3.1 Define R0 foundation evidence — [Architecture L139–L143](ARCHITECTURE.md#L139-L143)
+  - [ ] 1.3.2 Define R1 inspection evidence — [Architecture L145–L149](ARCHITECTURE.md#L145-L149)
+  - [ ] 1.3.3 Define R2 preparation evidence — [Architecture L151–L155](ARCHITECTURE.md#L151-L155)
+  - [ ] 1.3.4 Define R3 verification evidence — [Architecture L157–L161](ARCHITECTURE.md#L157-L161)
+  - [ ] 1.3.5 Define R4 pure execution evidence — [Architecture L163–L167](ARCHITECTURE.md#L163-L167)
+  - [ ] 1.3.6 Define R5 resource and authority evidence — [Architecture L169–L173](ARCHITECTURE.md#L169-L173)
+  - [ ] 1.3.7 Define R6 additional target admission — [Architecture L175–L179](ARCHITECTURE.md#L175-L179)
 
-## 2. Verify DDM-IR before execution
+## 2. Function metadata, signature and reference identity
 
-**Inputs.** A resolved DDM-IR body, declared signature, permitted instruction-set version and limits for verification. The specification must define instruction boundaries, operand types, branch targets, arithmetic and call effects for the supported subset.
+- [ ] 2.1 Inert function metadata and logical identities — [Architecture L185–L187](ARCHITECTURE.md#L185-L187)
+  - [ ] 2.1.1 Define registry scope and stable function identity — [Architecture L189–L193](ARCHITECTURE.md#L189-L193)
+  - [ ] 2.1.2 Define logical function declaration fields — [Architecture L195–L199](ARCHITECTURE.md#L195-L199)
+  - [ ] 2.1.3 Define metadata extent and feature gate — [Architecture L201–L205](ARCHITECTURE.md#L201-L205)
+  - [ ] 2.1.4 Define duplicate and conflicting identity rules — [Architecture L207–L211](ARCHITECTURE.md#L207-L211)
+  - [ ] 2.1.5 Implement inert metadata inspection — [Architecture L213–L217](ARCHITECTURE.md#L213-L217)
+  - [ ] 2.1.6 Define unsupported implementation preservation — [Architecture L219–L223](ARCHITECTURE.md#L219-L223)
+  - [ ] 2.1.7 Test zero-effect open/inspect — [Architecture L225–L229](ARCHITECTURE.md#L225-L229)
 
-**Work.** Decode the complete body into instruction boundaries. Check operands, indices and branch targets, then propagate abstract types along possible control-flow paths. Validate call arguments and all reachable return sites. Bound verifier effort independently of the later execution allowance.
+- [ ] 2.2 Signatures and type constraints — [Architecture L231–L233](ARCHITECTURE.md#L231-L233)
+  - [ ] 2.2.1 Define parameter and result descriptors — [Architecture L235–L239](ARCHITECTURE.md#L235-L239)
+  - [ ] 2.2.2 Define exact signature identity and version — [Architecture L241–L245](ARCHITECTURE.md#L241-L245)
+  - [ ] 2.2.3 Define positional and named binding — [Architecture L247–L251](ARCHITECTURE.md#L247-L251)
+  - [ ] 2.2.4 Define logical type and schema compatibility — [Architecture L253–L257](ARCHITECTURE.md#L253-L257)
+  - [ ] 2.2.5 Define multi-result and variadic extension boundary — [Architecture L259–L263](ARCHITECTURE.md#L259-L263)
+  - [ ] 2.2.6 Validate signatures during inspection and preparation — [Architecture L265–L269](ARCHITECTURE.md#L265-L269)
+  - [ ] 2.2.7 Test signature compatibility — [Architecture L271–L275](ARCHITECTURE.md#L271-L275)
 
-| Proposed fixture | Observable acceptance condition |
-| --- | --- |
-| `verify-add` | A body that loads two UINT parameters, adds and returns verifies against a UINT result. The verifier produces no host side effects. |
-| `invalid-instruction` | An unknown required opcode or truncated operand prevents verification. The diagnostic locates the instruction in the body. |
-| `invalid-target` | A branch to a non-instruction boundary or outside the body fails before dispatch. |
-| `inconsistent-join` | A branch whose two incoming paths provide incompatible operand states fails before execution. |
-| `invalid-return` | A reachable return with an incompatible logical type fails even when another branch returns a valid value. |
+- [ ] 2.3 FunctionRef binding — [Architecture L277–L279](ARCHITECTURE.md#L277-L279)
+  - [ ] 2.3.1 Define reference identity and scope — [Architecture L281–L285](ARCHITECTURE.md#L281-L285)
+  - [ ] 2.3.2 Define exact and constrained version bindings — [Architecture L287–L291](ARCHITECTURE.md#L287-L291)
+  - [ ] 2.3.3 Define inline and nested reference contexts — [Architecture L293–L297](ARCHITECTURE.md#L293-L297)
+  - [ ] 2.3.4 Define unknown reference and external context policy — [Architecture L299–L303](ARCHITECTURE.md#L299-L303)
+  - [ ] 2.3.5 Define equality and canonical identity — [Architecture L305–L309](ARCHITECTURE.md#L305-L309)
+  - [ ] 2.3.6 Test name collisions and version drift — [Architecture L311–L315](ARCHITECTURE.md#L311-L315)
 
-**Exit evidence.** Publish the supported instruction list, the verifier trace for a small branching function and a result per fixture. Include the expected diagnostic stage and actual location of rejection. Record the outcomes for the instruction immediately before and immediately after a valid branch target boundary.
+## 3. Implementation and dependency resolution
 
-## 3. Execute an authorized call within limits
+- [ ] 3.1 Implementation descriptors — [Architecture L321–L323](ARCHITECTURE.md#L321-L323)
+  - [ ] 3.1.1 Define implementation kind and version namespace — [Architecture L325–L329](ARCHITECTURE.md#L325-L329)
+  - [ ] 3.1.2 Define code content identity — [Architecture L331–L335](ARCHITECTURE.md#L331-L335)
+  - [ ] 3.1.3 Define platform and ABI constraints — [Architecture L337–L341](ARCHITECTURE.md#L337-L341)
+  - [ ] 3.1.4 Define declared effects and capability requirements — [Architecture L343–L347](ARCHITECTURE.md#L343-L347)
+  - [ ] 3.1.5 Define implementation equivalence contract — [Architecture L349–L353](ARCHITECTURE.md#L349-L353)
+  - [ ] 3.1.6 Define descriptor preservation and unknown handling — [Architecture L355–L359](ARCHITECTURE.md#L355-L359)
+  - [ ] 3.1.7 Test multiple implementation selection inputs — [Architecture L361–L365](ARCHITECTURE.md#L361-L365)
 
-**Inputs.** A verified artifact, typed arguments, a host grant, an execution policy and budgets for instructions, memory, recursion and elapsed time. Execution must bind to the verified artifact and its dependency identities.
+- [ ] 3.2 Dependency registry and graph — [Architecture L367–L369](ARCHITECTURE.md#L367-L369)
+  - [ ] 3.2.1 Define dependency descriptor — [Architecture L371–L375](ARCHITECTURE.md#L371-L375)
+  - [ ] 3.2.2 Define version constraint grammar — [Architecture L377–L381](ARCHITECTURE.md#L377-L381)
+  - [ ] 3.2.3 Define host-provided dependency catalog — [Architecture L383–L387](ARCHITECTURE.md#L383-L387)
+  - [ ] 3.2.4 Implement deterministic dependency matching — [Architecture L389–L393](ARCHITECTURE.md#L389-L393)
+  - [ ] 3.2.5 Define transitive dependency graph and cycle policy — [Architecture L395–L399](ARCHITECTURE.md#L395-L399)
+  - [ ] 3.2.6 Define dependency alias and scope rules — [Architecture L401–L405](ARCHITECTURE.md#L401-L405)
+  - [ ] 3.2.7 Test graph resolution — [Architecture L407–L411](ARCHITECTURE.md#L407-L411)
 
-**Work.** Apply grants to each invocation and propagate limits across nested calls. Implement arbitrary-precision integer operations within the memory budget. Define instruction charging and deadline sampling before publishing exact resource results. Return structured diagnostics for denial, exhaustion and call failures.
+- [ ] 3.3 Preparation and implementation selection — [Architecture L413–L415](ARCHITECTURE.md#L413-L415)
+  - [ ] 3.3.1 Define preparation request and result — [Architecture L417–L421](ARCHITECTURE.md#L417-L421)
+  - [ ] 3.3.2 Filter implementation compatibility — [Architecture L423–L427](ARCHITECTURE.md#L423-L427)
+  - [ ] 3.3.3 Define selection ordering and tie policy — [Architecture L429–L433](ARCHITECTURE.md#L429-L433)
+  - [ ] 3.3.4 Bind selected immutable content and dependencies — [Architecture L435–L439](ARCHITECTURE.md#L435-L439)
+  - [ ] 3.3.5 Define pre-execution fallback policy — [Architecture L441–L445](ARCHITECTURE.md#L441-L445)
+  - [ ] 3.3.6 Implement bounded preparation trace — [Architecture L447–L451](ARCHITECTURE.md#L447-L451)
+  - [ ] 3.3.7 Test deterministic selection — [Architecture L453–L457](ARCHITECTURE.md#L453-L457)
 
-| Proposed fixture | Observable acceptance condition |
-| --- | --- |
-| `wide-add` | An authorized pure call returns `UINT(256)` for `UINT(255) + UINT(1)` on every supported target. |
-| `denied-host-call` | A request whose grant excludes a required capability yields a denial and zero calls to the host adapter. |
-| `instruction-boundary` | Run an operation with the specified cost at budgets immediately below, at and above that cost. The smallest budget fails before uncharged work executes. |
-| `nested-budget` | A nested or recursive call that crosses the shared limit fails with the exhausted resource identified. |
-| `large-value` | A big-integer result that exceeds the allowed allocation fails before allocation. The next independent invocation still runs. |
-| `deadline` | A runner with a controlled clock observes cancellation at the specified check point and reports a deadline diagnostic. |
-| `repeat-pure-call` | With fixed arguments, verified bytes, dependencies and policy, repeated runs agree on the specified logical result or structured error. |
+## 4. Closures and portable references
 
-**Exit evidence.** Link the policy and accounting revisions, target/runtime version, semantic results, host-adapter call counts and measured resource counters for each fixture. Distinguish deterministic operation counts from time-based cancellation.
+- [ ] 4.1 Closures and captured values — [Architecture L463–L465](ARCHITECTURE.md#L463-L465)
+  - [ ] 4.1.1 Define capture modes and descriptor identity — [Architecture L467–L471](ARCHITECTURE.md#L467-L471)
+  - [ ] 4.1.2 Define by-value capture ownership — [Architecture L473–L477](ARCHITECTURE.md#L473-L477)
+  - [ ] 4.1.3 Define by-reference capture resolution — [Architecture L479–L483](ARCHITECTURE.md#L479-L483)
+  - [ ] 4.1.4 Define saved versus current snapshot policy — [Architecture L485–L489](ARCHITECTURE.md#L485-L489)
+  - [ ] 4.1.5 Define closure signature binding — [Architecture L491–L495](ARCHITECTURE.md#L491-L495)
+  - [ ] 4.1.6 Define closure equality and canonicalization — [Architecture L497–L501](ARCHITECTURE.md#L497-L501)
+  - [ ] 4.1.7 Test capture lifecycle — [Architecture L503–L507](ARCHITECTURE.md#L503-L507)
 
-## 4. Qualify additional execution targets
+- [ ] 4.2 Reference access and document lifetimes — [Architecture L509–L511](ARCHITECTURE.md#L509-L511)
+  - [ ] 4.2.1 Define portable reference resolver interface — [Architecture L513–L517](ARCHITECTURE.md#L513-L517)
+  - [ ] 4.2.2 Define retained backing and generation checks — [Architecture L519–L523](ARCHITECTURE.md#L519-L523)
+  - [ ] 4.2.3 Define cycle and graph traversal policy — [Architecture L525–L529](ARCHITECTURE.md#L525-L529)
+  - [ ] 4.2.4 Define mutation policy for captured references — [Architecture L531–L535](ARCHITECTURE.md#L531-L535)
+  - [ ] 4.2.5 Define reference errors separately — [Architecture L537–L541](ARCHITECTURE.md#L537-L541)
+  - [ ] 4.2.6 Test reference resolution — [Architecture L543–L547](ARCHITECTURE.md#L543-L547)
 
-List candidate WASM, native, external and remote implementations independently. Before claiming support for one, document its version and platform constraints, validation boundary, dependency and grant requirements, resource enforcement and failure behavior. An implementation that cannot uphold the requested policy is ineligible for that invocation.
+## 5. DDM-IR model, grammar and metadata
 
-For each approved target, run the same logical function and argument corpus as the DDM-IR reference. Include an incompatible target and an unsatisfied grant in the report. Optional adapters may ship separately. A runtime release claim identifies exactly which implementation kinds and instruction-set versions passed.
+- [ ] 5.1 DDM-IR execution model — [Architecture L553–L555](ARCHITECTURE.md#L553-L555)
+  - [ ] 5.1.1 Compare stack/register/SSA models — [Architecture L557–L561](ARCHITECTURE.md#L557-L561)
+  - [ ] 5.1.2 Define module/function body envelope — [Architecture L563–L567](ARCHITECTURE.md#L563-L567)
+  - [ ] 5.1.3 Define type descriptors and local scope — [Architecture L569–L573](ARCHITECTURE.md#L569-L573)
+  - [ ] 5.1.4 Define instruction namespace and operand encodings — [Architecture L575–L579](ARCHITECTURE.md#L575-L579)
+  - [ ] 5.1.5 Define branch target representation — [Architecture L581–L585](ARCHITECTURE.md#L581-L585)
+  - [ ] 5.1.6 Define function body termination and trailing bytes — [Architecture L587–L591](ARCHITECTURE.md#L587-L591)
+  - [ ] 5.1.7 Publish independent grammar worksheets — [Architecture L593–L597](ARCHITECTURE.md#L593-L597)
 
-## Delivery record
+- [ ] 5.2 Constant pool, locals and structured metadata — [Architecture L599–L601](ARCHITECTURE.md#L599-L601)
+  - [ ] 5.2.1 Define constant pool count and extent — [Architecture L603–L607](ARCHITECTURE.md#L603-L607)
+  - [ ] 5.2.2 Define local declaration and initialization policy — [Architecture L609–L613](ARCHITECTURE.md#L609-L613)
+  - [ ] 5.2.3 Define debug/source mapping — [Architecture L615–L619](ARCHITECTURE.md#L615-L619)
+  - [ ] 5.2.4 Define code section and auxiliary table bounds — [Architecture L621–L625](ARCHITECTURE.md#L621-L625)
+  - [ ] 5.2.5 Define unknown optional metadata policy — [Architecture L627–L631](ARCHITECTURE.md#L627-L631)
+  - [ ] 5.2.6 Test constants and locals — [Architecture L633–L637](ARCHITECTURE.md#L633-L637)
 
-For each milestone, record the specification and decision revisions, runtime and core-reader commits where applicable, conformance case IDs and fixture digests, runner command, target platform, configuration and result link. List known incompatibilities and unresolved decisions. Link predecessor evidence in a pull request when the change relies on an earlier milestone. The repository currently has no implementation or executed results to record.
+## 6. Instruction families and semantic contracts
 
-**Open decisions.** The first release needs decisions on version and closure binding, selection among equivalent implementations, the IR execution model and instruction costs, deterministic host operations, budget propagation, and stable error categories. Track cross-repository decisions in the [specification decision log](https://github.com/YoungLionOrganization/ddm-spec/blob/main/DECISIONS.md). The [technical design](DESIGN.md) gives examples for these decisions.
+- [ ] 6.1 Baseline instruction families — [Architecture L643–L645](ARCHITECTURE.md#L643-L645)
+  - [ ] 6.1.1 Define constant and argument load effects — [Architecture L647–L651](ARCHITECTURE.md#L647-L651)
+  - [ ] 6.1.2 Define local load/store effects — [Architecture L653–L657](ARCHITECTURE.md#L653-L657)
+  - [ ] 6.1.3 Define arithmetic opcode contracts — [Architecture L659–L663](ARCHITECTURE.md#L659-L663)
+  - [ ] 6.1.4 Define comparison and boolean effects — [Architecture L665–L669](ARCHITECTURE.md#L665-L669)
+  - [ ] 6.1.5 Define branch and jump effects — [Architecture L671–L675](ARCHITECTURE.md#L671-L675)
+  - [ ] 6.1.6 Define return and trap effects — [Architecture L677–L681](ARCHITECTURE.md#L677-L681)
+  - [ ] 6.1.7 Define stack manipulation effects — [Architecture L683–L687](ARCHITECTURE.md#L683-L687)
+  - [ ] 6.1.8 Publish machine-readable opcode table — [Architecture L689–L693](ARCHITECTURE.md#L689-L693)
+
+- [ ] 6.2 Extended instructions and semantics — [Architecture L695–L697](ARCHITECTURE.md#L695-L697)
+  - [ ] 6.2.1 Define bitwise and shift semantics — [Architecture L699–L703](ARCHITECTURE.md#L699-L703)
+  - [ ] 6.2.2 Define numeric conversion instructions — [Architecture L705–L709](ARCHITECTURE.md#L705-L709)
+  - [ ] 6.2.3 Define collection and record operations — [Architecture L711–L715](ARCHITECTURE.md#L711-L715)
+  - [ ] 6.2.4 Define reference instructions — [Architecture L717–L721](ARCHITECTURE.md#L717-L721)
+  - [ ] 6.2.5 Define call and indirect call instructions — [Architecture L723–L727](ARCHITECTURE.md#L723-L727)
+  - [ ] 6.2.6 Define structured error handling extension — [Architecture L729–L733](ARCHITECTURE.md#L729-L733)
+  - [ ] 6.2.7 Define optional host operation instruction — [Architecture L735–L739](ARCHITECTURE.md#L735-L739)
+  - [ ] 6.2.8 Test instruction-family admission — [Architecture L741–L745](ARCHITECTURE.md#L741-L745)
+
+## 7. Structural and semantic verification
+
+- [ ] 7.1 Decoder and structural verifier — [Architecture L751–L753](ARCHITECTURE.md#L751-L753)
+  - [ ] 7.1.1 Implement checked body envelope reader — [Architecture L755–L759](ARCHITECTURE.md#L755-L759)
+  - [ ] 7.1.2 Implement instruction decoder — [Architecture L761–L765](ARCHITECTURE.md#L761-L765)
+  - [ ] 7.1.3 Build instruction boundary table — [Architecture L767–L771](ARCHITECTURE.md#L767-L771)
+  - [ ] 7.1.4 Validate every encoded operand — [Architecture L773–L777](ARCHITECTURE.md#L773-L777)
+  - [ ] 7.1.5 Validate branch target and fallthrough — [Architecture L779–L783](ARCHITECTURE.md#L779-L783)
+  - [ ] 7.1.6 Validate body/metadata digest — [Architecture L785–L789](ARCHITECTURE.md#L785-L789)
+  - [ ] 7.1.7 Test structural verifier fixtures — [Architecture L791–L795](ARCHITECTURE.md#L791-L795)
+
+- [ ] 7.2 CFG and abstract type verification — [Architecture L797–L799](ARCHITECTURE.md#L797-L799)
+  - [ ] 7.2.1 Build basic blocks and control-flow graph — [Architecture L801–L805](ARCHITECTURE.md#L801-L805)
+  - [ ] 7.2.2 Define abstract operand state — [Architecture L807–L811](ARCHITECTURE.md#L807-L811)
+  - [ ] 7.2.3 Implement transfer functions — [Architecture L813–L817](ARCHITECTURE.md#L813-L817)
+  - [ ] 7.2.4 Implement join and definite assignment — [Architecture L819–L823](ARCHITECTURE.md#L819-L823)
+  - [ ] 7.2.5 Implement bounded worklist convergence — [Architecture L825–L829](ARCHITECTURE.md#L825-L829)
+  - [ ] 7.2.6 Verify every reachable return path — [Architecture L831–L835](ARCHITECTURE.md#L831-L835)
+  - [ ] 7.2.7 Define unreachable code policy — [Architecture L837–L841](ARCHITECTURE.md#L837-L841)
+  - [ ] 7.2.8 Test branch and loop verifier — [Architecture L843–L847](ARCHITECTURE.md#L843-L847)
+
+- [ ] 7.3 Effect verification and artifact sealing — [Architecture L849–L851](ARCHITECTURE.md#L849-L851)
+  - [ ] 7.3.1 Infer or validate declared effect summary — [Architecture L853–L857](ARCHITECTURE.md#L853-L857)
+  - [ ] 7.3.2 Verify call targets and signatures — [Architecture L859–L863](ARCHITECTURE.md#L859-L863)
+  - [ ] 7.3.3 Verify capability declarations — [Architecture L865–L869](ARCHITECTURE.md#L865-L869)
+  - [ ] 7.3.4 Seal immutable verified artifact — [Architecture L871–L875](ARCHITECTURE.md#L871-L875)
+  - [ ] 7.3.5 Define verification cache key — [Architecture L877–L881](ARCHITECTURE.md#L877-L881)
+  - [ ] 7.3.6 Invalidate artifacts on dependency/policy change — [Architecture L883–L887](ARCHITECTURE.md#L883-L887)
+  - [ ] 7.3.7 Test tampering and TOCTOU — [Architecture L889–L893](ARCHITECTURE.md#L889-L893)
+
+## 8. Interpreter, invocation and call frames
+
+- [ ] 8.1 Invocation lifecycle and interpreter — [Architecture L899–L901](ARCHITECTURE.md#L899-L901)
+  - [ ] 8.1.1 Define call state machine — [Architecture L903–L907](ARCHITECTURE.md#L903-L907)
+  - [ ] 8.1.2 Validate typed arguments and captures — [Architecture L909–L913](ARCHITECTURE.md#L909-L913)
+  - [ ] 8.1.3 Create isolated invocation context — [Architecture L915–L919](ARCHITECTURE.md#L915-L919)
+  - [ ] 8.1.4 Implement dispatch loop — [Architecture L921–L925](ARCHITECTURE.md#L921-L925)
+  - [ ] 8.1.5 Implement operand stack and locals — [Architecture L927–L931](ARCHITECTURE.md#L927-L931)
+  - [ ] 8.1.6 Implement branches and return — [Architecture L933–L937](ARCHITECTURE.md#L933-L937)
+  - [ ] 8.1.7 Implement trap and unwind — [Architecture L939–L943](ARCHITECTURE.md#L939-L943)
+  - [ ] 8.1.8 Test pure interpreter baseline — [Architecture L945–L949](ARCHITECTURE.md#L945-L949)
+
+- [ ] 8.2 Call frames, recursion and nested execution — [Architecture L951–L953](ARCHITECTURE.md#L951-L953)
+  - [ ] 8.2.1 Define frame layout and return continuation — [Architecture L955–L959](ARCHITECTURE.md#L955-L959)
+  - [ ] 8.2.2 Implement direct calls — [Architecture L961–L965](ARCHITECTURE.md#L961-L965)
+  - [ ] 8.2.3 Implement recursion guard — [Architecture L967–L971](ARCHITECTURE.md#L967-L971)
+  - [ ] 8.2.4 Implement indirect call admission — [Architecture L973–L977](ARCHITECTURE.md#L973-L977)
+  - [ ] 8.2.5 Implement tail-call optimization candidate — [Architecture L979–L983](ARCHITECTURE.md#L979-L983)
+  - [ ] 8.2.6 Implement nested error propagation — [Architecture L985–L989](ARCHITECTURE.md#L985-L989)
+  - [ ] 8.2.7 Test nested calls and cycles — [Architecture L991–L995](ARCHITECTURE.md#L991-L995)
+
+## 9. Exact value and arithmetic engine
+
+- [ ] 9.1 Arbitrary-width integer engine — [Architecture L1001–L1003](ARCHITECTURE.md#L1001-L1003)
+  - [ ] 9.1.1 Implement exact native fast path — [Architecture L1005–L1009](ARCHITECTURE.md#L1005-L1009)
+  - [ ] 9.1.2 Implement arbitrary-precision fallback — [Architecture L1011–L1015](ARCHITECTURE.md#L1011-L1015)
+  - [ ] 9.1.3 Define signed and unsigned subtraction policy — [Architecture L1017–L1021](ARCHITECTURE.md#L1017-L1021)
+  - [ ] 9.1.4 Define division and remainder — [Architecture L1023–L1027](ARCHITECTURE.md#L1023-L1027)
+  - [ ] 9.1.5 Define arbitrary-width bitwise and shift — [Architecture L1029–L1033](ARCHITECTURE.md#L1029-L1033)
+  - [ ] 9.1.6 Define numeric result width selection — [Architecture L1035–L1039](ARCHITECTURE.md#L1035-L1039)
+  - [ ] 9.1.7 Test independent integer oracle — [Architecture L1041–L1045](ARCHITECTURE.md#L1041-L1045)
+
+- [ ] 9.2 Decimal, floating and temporal extensions — [Architecture L1047–L1049](ARCHITECTURE.md#L1047-L1049)
+  - [ ] 9.2.1 Define exact DECIMAL arithmetic — [Architecture L1051–L1055](ARCHITECTURE.md#L1051-L1055)
+  - [ ] 9.2.2 Define rounding context — [Architecture L1057–L1061](ARCHITECTURE.md#L1057-L1061)
+  - [ ] 9.2.3 Define FLOAT supported precision — [Architecture L1063–L1067](ARCHITECTURE.md#L1063-L1067)
+  - [ ] 9.2.4 Define float deterministic policy — [Architecture L1069–L1073](ARCHITECTURE.md#L1069-L1073)
+  - [ ] 9.2.5 Define temporal operations — [Architecture L1075–L1079](ARCHITECTURE.md#L1075-L1079)
+  - [ ] 9.2.6 Define numeric comparison and promotion — [Architecture L1081–L1085](ARCHITECTURE.md#L1081-L1085)
+  - [ ] 9.2.7 Test independent numerical vectors — [Architecture L1087–L1091](ARCHITECTURE.md#L1087-L1091)
+
+- [ ] 9.3 Strings, nested values and proposed special types — [Architecture L1093–L1095](ARCHITECTURE.md#L1093-L1095)
+  - [ ] 9.3.1 Implement STRING/BYTES access — [Architecture L1097–L1101](ARCHITECTURE.md#L1097-L1101)
+  - [ ] 9.3.2 Implement LIST/MAP/SET/RECORD operations — [Architecture L1103–L1107](ARCHITECTURE.md#L1103-L1107)
+  - [ ] 9.3.3 Define immutable values and copy-on-write — [Architecture L1109–L1113](ARCHITECTURE.md#L1109-L1113)
+  - [ ] 9.3.4 Gate COLOR/UUID/GRADIENT on approved spec — [Architecture L1115–L1119](ARCHITECTURE.md#L1115-L1119)
+  - [ ] 9.3.5 Define COLOR explicit operations — [Architecture L1121–L1125](ARCHITECTURE.md#L1121-L1125)
+  - [ ] 9.3.6 Define UUID explicit operations — [Architecture L1127–L1131](ARCHITECTURE.md#L1127-L1131)
+  - [ ] 9.3.7 Define GRADIENT explicit sampling — [Architecture L1133–L1137](ARCHITECTURE.md#L1133-L1137)
+  - [ ] 9.3.8 Test exact nested and special-type results — [Architecture L1139–L1143](ARCHITECTURE.md#L1139-L1143)
+
+## 10. Fuel, memory, deadlines and cancellation
+
+- [ ] 10.1 Instruction and work accounting — [Architecture L1149–L1151](ARCHITECTURE.md#L1149-L1151)
+  - [ ] 10.1.1 Define versioned instruction cost schedule — [Architecture L1153–L1157](ARCHITECTURE.md#L1153-L1157)
+  - [ ] 10.1.2 Implement checked charge arithmetic — [Architecture L1159–L1163](ARCHITECTURE.md#L1159-L1163)
+  - [ ] 10.1.3 Charge loop and branch dispatch — [Architecture L1165–L1169](ARCHITECTURE.md#L1165-L1169)
+  - [ ] 10.1.4 Charge bigint and collection work — [Architecture L1171–L1175](ARCHITECTURE.md#L1171-L1175)
+  - [ ] 10.1.5 Define rejected work and refund policy — [Architecture L1177–L1181](ARCHITECTURE.md#L1177-L1181)
+  - [ ] 10.1.6 Implement shared nested fuel — [Architecture L1183–L1187](ARCHITECTURE.md#L1183-L1187)
+  - [ ] 10.1.7 Test below/at/above boundaries — [Architecture L1189–L1193](ARCHITECTURE.md#L1189-L1193)
+
+- [ ] 10.2 Memory budget and value ownership — [Architecture L1195–L1197](ARCHITECTURE.md#L1195-L1197)
+  - [ ] 10.2.1 Define allocation categories and ownership — [Architecture L1199–L1203](ARCHITECTURE.md#L1199-L1203)
+  - [ ] 10.2.2 Reserve memory before allocation — [Architecture L1205–L1209](ARCHITECTURE.md#L1205-L1209)
+  - [ ] 10.2.3 Implement bounded value arena — [Architecture L1211–L1215](ARCHITECTURE.md#L1211-L1215)
+  - [ ] 10.2.4 Implement temporary and peak accounting — [Architecture L1217–L1221](ARCHITECTURE.md#L1217-L1221)
+  - [ ] 10.2.5 Implement lifetime and reclamation — [Architecture L1223–L1227](ARCHITECTURE.md#L1223-L1227)
+  - [ ] 10.2.6 Define output budget and retained result ownership — [Architecture L1229–L1233](ARCHITECTURE.md#L1229-L1233)
+  - [ ] 10.2.7 Test large value and exhaustion recovery — [Architecture L1235–L1239](ARCHITECTURE.md#L1235-L1239)
+
+- [ ] 10.3 Deadlines, cancellation and concurrency — [Architecture L1241–L1243](ARCHITECTURE.md#L1241-L1243)
+  - [ ] 10.3.1 Define deadline clock and checkpoints — [Architecture L1245–L1249](ARCHITECTURE.md#L1245-L1249)
+  - [ ] 10.3.2 Implement cancellation token propagation — [Architecture L1251–L1255](ARCHITECTURE.md#L1251-L1255)
+  - [ ] 10.3.3 Define blocking host call policy — [Architecture L1257–L1261](ARCHITECTURE.md#L1257-L1261)
+  - [ ] 10.3.4 Implement bounded invocation scheduler — [Architecture L1263–L1267](ARCHITECTURE.md#L1263-L1267)
+  - [ ] 10.3.5 Define reentrant call behavior — [Architecture L1269–L1273](ARCHITECTURE.md#L1269-L1273)
+  - [ ] 10.3.6 Define timeout outcome and effect visibility — [Architecture L1275–L1279](ARCHITECTURE.md#L1275-L1279)
+  - [ ] 10.3.7 Test deadline and cancellation — [Architecture L1281–L1285](ARCHITECTURE.md#L1281-L1285)
+
+## 11. Capabilities, host effects and isolation
+
+- [ ] 11.1 Capability model and authorization — [Architecture L1291–L1293](ARCHITECTURE.md#L1291-L1293)
+  - [ ] 11.1.1 Define capability identity and typed scope — [Architecture L1295–L1299](ARCHITECTURE.md#L1295-L1299)
+  - [ ] 11.1.2 Define host grant representation — [Architecture L1301–L1305](ARCHITECTURE.md#L1301-L1305)
+  - [ ] 11.1.3 Define effective grant intersection — [Architecture L1307–L1311](ARCHITECTURE.md#L1307-L1311)
+  - [ ] 11.1.4 Define preflight required capability checks — [Architecture L1313–L1317](ARCHITECTURE.md#L1313-L1317)
+  - [ ] 11.1.5 Define operation-time recheck — [Architecture L1319–L1323](ARCHITECTURE.md#L1319-L1323)
+  - [ ] 11.1.6 Define delegation and attenuation — [Architecture L1325–L1329](ARCHITECTURE.md#L1325-L1329)
+  - [ ] 11.1.7 Test denial zero-call oracle — [Architecture L1331–L1335](ARCHITECTURE.md#L1331-L1335)
+
+- [ ] 11.2 Host operation boundary — [Architecture L1337–L1339](ARCHITECTURE.md#L1337-L1339)
+  - [ ] 11.2.1 Define host adapter contract — [Architecture L1341–L1345](ARCHITECTURE.md#L1341-L1345)
+  - [ ] 11.2.2 Define resource identity resolution — [Architecture L1347–L1351](ARCHITECTURE.md#L1347-L1351)
+  - [ ] 11.2.3 Enforce authorization before adapter entry — [Architecture L1353–L1357](ARCHITECTURE.md#L1353-L1357)
+  - [ ] 11.2.4 Define effect journal and result status — [Architecture L1359–L1363](ARCHITECTURE.md#L1359-L1363)
+  - [ ] 11.2.5 Define adapter error and exception mapping — [Architecture L1365–L1369](ARCHITECTURE.md#L1365-L1369)
+  - [ ] 11.2.6 Define asynchronous host operation boundary — [Architecture L1371–L1375](ARCHITECTURE.md#L1371-L1375)
+  - [ ] 11.2.7 Test host boundary adversarial cases — [Architecture L1377–L1381](ARCHITECTURE.md#L1377-L1381)
+
+- [ ] 11.3 Trust and isolation strategy — [Architecture L1383–L1385](ARCHITECTURE.md#L1383-L1385)
+  - [ ] 11.3.1 Define threat model — [Architecture L1387–L1391](ARCHITECTURE.md#L1387-L1391)
+  - [ ] 11.3.2 Define isolation tiers — [Architecture L1393–L1397](ARCHITECTURE.md#L1393-L1397)
+  - [ ] 11.3.3 Define worker protocol candidate — [Architecture L1399–L1403](ARCHITECTURE.md#L1399-L1403)
+  - [ ] 11.3.4 Define process resource limits — [Architecture L1405–L1409](ARCHITECTURE.md#L1405-L1409)
+  - [ ] 11.3.5 Define cleanup and crash containment — [Architecture L1411–L1415](ARCHITECTURE.md#L1411-L1415)
+  - [ ] 11.3.6 Define supply-chain and artifact trust — [Architecture L1417–L1421](ARCHITECTURE.md#L1417-L1421)
+  - [ ] 11.3.7 Test isolation and failure evidence — [Architecture L1423–L1427](ARCHITECTURE.md#L1423-L1427)
+
+## 12. Deterministic execution and optimization
+
+- [ ] 12.1 Deterministic mode — [Architecture L1433–L1435](ARCHITECTURE.md#L1433-L1435)
+  - [ ] 12.1.1 Define deterministic execution profile — [Architecture L1437–L1441](ARCHITECTURE.md#L1437-L1441)
+  - [ ] 12.1.2 Define deterministic ordering — [Architecture L1443–L1447](ARCHITECTURE.md#L1443-L1447)
+  - [ ] 12.1.3 Define explicit environmental inputs — [Architecture L1449–L1453](ARCHITECTURE.md#L1449-L1453)
+  - [ ] 12.1.4 Define deterministic cost and errors — [Architecture L1455–L1459](ARCHITECTURE.md#L1455-L1459)
+  - [ ] 12.1.5 Define float/platform reproducibility boundary — [Architecture L1461–L1465](ARCHITECTURE.md#L1461-L1465)
+  - [ ] 12.1.6 Define reproducibility manifest — [Architecture L1467–L1471](ARCHITECTURE.md#L1467-L1471)
+  - [ ] 12.1.7 Test repeated and cross-target pure calls — [Architecture L1473–L1477](ARCHITECTURE.md#L1473-L1477)
+
+- [ ] 12.2 Caching and optimization correctness — [Architecture L1479–L1481](ARCHITECTURE.md#L1479-L1481)
+  - [ ] 12.2.1 Define immutable preparation and verifier cache keys — [Architecture L1483–L1487](ARCHITECTURE.md#L1483-L1487)
+  - [ ] 12.2.2 Implement bounded cache eviction — [Architecture L1489–L1493](ARCHITECTURE.md#L1489-L1493)
+  - [ ] 12.2.3 Define pure result memoization candidate — [Architecture L1495–L1499](ARCHITECTURE.md#L1495-L1499)
+  - [ ] 12.2.4 Define optimization semantic charge preservation — [Architecture L1501–L1505](ARCHITECTURE.md#L1501-L1505)
+  - [ ] 12.2.5 Define interpreter optimization candidates — [Architecture L1507–L1511](ARCHITECTURE.md#L1507-L1511)
+  - [ ] 12.2.6 Test cache invalidation and equivalence — [Architecture L1513–L1517](ARCHITECTURE.md#L1513-L1517)
+
+## 13. Optional execution targets
+
+- [ ] 13.1 WASM target — optional — [Architecture L1523–L1525](ARCHITECTURE.md#L1523-L1525)
+  - [ ] 13.1.1 Define supported WASM version/features — [Architecture L1527–L1531](ARCHITECTURE.md#L1527-L1531)
+  - [ ] 13.1.2 Validate exact module bytes and imports — [Architecture L1533–L1537](ARCHITECTURE.md#L1533-L1537)
+  - [ ] 13.1.3 Define typed DDM ABI bridge — [Architecture L1539–L1543](ARCHITECTURE.md#L1539-L1543)
+  - [ ] 13.1.4 Define import capability gate — [Architecture L1545–L1549](ARCHITECTURE.md#L1545-L1549)
+  - [ ] 13.1.5 Enforce resource limits before instantiation — [Architecture L1551–L1555](ARCHITECTURE.md#L1551-L1555)
+  - [ ] 13.1.6 Define trap mapping and cleanup — [Architecture L1557–L1561](ARCHITECTURE.md#L1557-L1561)
+  - [ ] 13.1.7 Verify target equivalence and security — [Architecture L1563–L1567](ARCHITECTURE.md#L1563-L1567)
+
+- [ ] 13.2 Native target — optional and high trust — [Architecture L1569–L1571](ARCHITECTURE.md#L1569-L1571)
+  - [ ] 13.2.1 Define ABI and platform compatibility — [Architecture L1573–L1577](ARCHITECTURE.md#L1573-L1577)
+  - [ ] 13.2.2 Define trust and selection policy — [Architecture L1579–L1583](ARCHITECTURE.md#L1579-L1583)
+  - [ ] 13.2.3 Define worker isolation for untrusted native candidate — [Architecture L1585–L1589](ARCHITECTURE.md#L1585-L1589)
+  - [ ] 13.2.4 Define native ABI marshalling — [Architecture L1591–L1595](ARCHITECTURE.md#L1591-L1595)
+  - [ ] 13.2.5 Define resource enforcement eligibility — [Architecture L1597–L1601](ARCHITECTURE.md#L1597-L1601)
+  - [ ] 13.2.6 Verify native adapter evidence — [Architecture L1603–L1607](ARCHITECTURE.md#L1603-L1607)
+
+- [ ] 13.3 Expression, external and remote targets — [Architecture L1609–L1611](ARCHITECTURE.md#L1609-L1611)
+  - [ ] 13.3.1 Define expression target grammar — [Architecture L1613–L1617](ARCHITECTURE.md#L1613-L1617)
+  - [ ] 13.3.2 Define lazy function policy — [Architecture L1619–L1623](ARCHITECTURE.md#L1619-L1623)
+  - [ ] 13.3.3 Define external adapter protocol — [Architecture L1625–L1629](ARCHITECTURE.md#L1625-L1629)
+  - [ ] 13.3.4 Define remote target identity and authorization — [Architecture L1631–L1635](ARCHITECTURE.md#L1631-L1635)
+  - [ ] 13.3.5 Define remote timeout and outcome semantics — [Architecture L1637–L1641](ARCHITECTURE.md#L1637-L1641)
+  - [ ] 13.3.6 Define policy eligibility — [Architecture L1643–L1647](ARCHITECTURE.md#L1643-L1647)
+  - [ ] 13.3.7 Verify target-specific fixtures — [Architecture L1649–L1653](ARCHITECTURE.md#L1649-L1653)
+
+## 14. Database and core interoperability
+
+- [ ] 14.1 Database integration and computed values — [Architecture L1659–L1661](ARCHITECTURE.md#L1659-L1661)
+  - [ ] 14.1.1 Define DB function binding — [Architecture L1663–L1667](ARCHITECTURE.md#L1663-L1667)
+  - [ ] 14.1.2 Define pure computed field policy — [Architecture L1669–L1673](ARCHITECTURE.md#L1669-L1673)
+  - [ ] 14.1.3 Define query UDF admission — [Architecture L1675–L1679](ARCHITECTURE.md#L1675-L1679)
+  - [ ] 14.1.4 Define transaction-bound mutation extension — [Architecture L1681–L1685](ARCHITECTURE.md#L1681-L1685)
+  - [ ] 14.1.5 Define rollback and external effect boundary — [Architecture L1687–L1691](ARCHITECTURE.md#L1687-L1691)
+  - [ ] 14.1.6 Define snapshot capture and plan invalidation — [Architecture L1693–L1697](ARCHITECTURE.md#L1693-L1697)
+  - [ ] 14.1.7 Test DB integration independently — [Architecture L1699–L1703](ARCHITECTURE.md#L1699-L1703)
+
+- [ ] 14.2 Schema, migration and interoperability — [Architecture L1705–L1707](ARCHITECTURE.md#L1705-L1707)
+  - [ ] 14.2.1 Define function metadata round-trip contract — [Architecture L1709–L1713](ARCHITECTURE.md#L1709-L1713)
+  - [ ] 14.2.2 Define version migration behavior — [Architecture L1715–L1719](ARCHITECTURE.md#L1715-L1719)
+  - [ ] 14.2.3 Define schema defaults and validation boundary — [Architecture L1721–L1725](ARCHITECTURE.md#L1721-L1725)
+  - [ ] 14.2.4 Define application extension points — [Architecture L1727–L1731](ARCHITECTURE.md#L1727-L1731)
+  - [ ] 14.2.5 Test core/runtime separation — [Architecture L1733–L1737](ARCHITECTURE.md#L1733-L1737)
+  - [ ] 14.2.6 Publish cross-repository case mapping — [Architecture L1739–L1743](ARCHITECTURE.md#L1739-L1743)
+
+## 15. Public API and developer tools
+
+- [ ] 15.1 Public API and handle lifetimes — [Architecture L1749–L1751](ARCHITECTURE.md#L1749-L1751)
+  - [ ] 15.1.1 Define inspection API — [Architecture L1753–L1757](ARCHITECTURE.md#L1753-L1757)
+  - [ ] 15.1.2 Define prepare and verify API — [Architecture L1759–L1763](ARCHITECTURE.md#L1759-L1763)
+  - [ ] 15.1.3 Define authorization and invocation API — [Architecture L1765–L1769](ARCHITECTURE.md#L1765-L1769)
+  - [ ] 15.1.4 Define result and error API — [Architecture L1771–L1775](ARCHITECTURE.md#L1771-L1775)
+  - [ ] 15.1.5 Define thread safety and handle lifetimes — [Architecture L1777–L1781](ARCHITECTURE.md#L1777-L1781)
+  - [ ] 15.1.6 Define optional C ABI/bindings — [Architecture L1783–L1787](ARCHITECTURE.md#L1783-L1787)
+  - [ ] 15.1.7 Test public lifecycle — [Architecture L1789–L1793](ARCHITECTURE.md#L1789-L1793)
+
+- [ ] 15.2 Developer tools and observability — [Architecture L1795–L1797](ARCHITECTURE.md#L1795-L1797)
+  - [ ] 15.2.1 Implement metadata inspector CLI — [Architecture L1799–L1803](ARCHITECTURE.md#L1799-L1803)
+  - [ ] 15.2.2 Implement disassembler — [Architecture L1805–L1809](ARCHITECTURE.md#L1805-L1809)
+  - [ ] 15.2.3 Implement assembler candidate — [Architecture L1811–L1815](ARCHITECTURE.md#L1811-L1815)
+  - [ ] 15.2.4 Implement verify command — [Architecture L1817–L1821](ARCHITECTURE.md#L1817-L1821)
+  - [ ] 15.2.5 Implement run command — [Architecture L1823–L1827](ARCHITECTURE.md#L1823-L1827)
+  - [ ] 15.2.6 Implement structured tracing and metrics — [Architecture L1829–L1833](ARCHITECTURE.md#L1829-L1833)
+  - [ ] 15.2.7 Test CLI and tooling — [Architecture L1835–L1839](ARCHITECTURE.md#L1835-L1839)
+
+## 16. Diagnostics and untrusted-input safety
+
+- [ ] 16.1 Structured diagnostics and resource failures — [Architecture L1845–L1847](ARCHITECTURE.md#L1845-L1847)
+  - [ ] 16.1.1 Define stage and category taxonomy — [Architecture L1849–L1853](ARCHITECTURE.md#L1849-L1853)
+  - [ ] 16.1.2 Define source location model — [Architecture L1855–L1859](ARCHITECTURE.md#L1855-L1859)
+  - [ ] 16.1.3 Define safe diagnostic details — [Architecture L1861–L1865](ARCHITECTURE.md#L1861-L1865)
+  - [ ] 16.1.4 Define catchable versus terminal failures — [Architecture L1867–L1871](ARCHITECTURE.md#L1867-L1871)
+  - [ ] 16.1.5 Define error precedence — [Architecture L1873–L1877](ARCHITECTURE.md#L1873-L1877)
+  - [ ] 16.1.6 Implement boundary mapping — [Architecture L1879–L1883](ARCHITECTURE.md#L1879-L1883)
+  - [ ] 16.1.7 Test structured failures — [Architecture L1885–L1889](ARCHITECTURE.md#L1885-L1889)
+
+- [ ] 16.2 Malicious input and denial-of-service resistance — [Architecture L1891–L1893](ARCHITECTURE.md#L1891-L1893)
+  - [ ] 16.2.1 Define parser and metadata limits — [Architecture L1895–L1899](ARCHITECTURE.md#L1895-L1899)
+  - [ ] 16.2.2 Define resolver graph limits — [Architecture L1901–L1905](ARCHITECTURE.md#L1901-L1905)
+  - [ ] 16.2.3 Define verifier state limits — [Architecture L1907–L1911](ARCHITECTURE.md#L1907-L1911)
+  - [ ] 16.2.4 Define interpreter resource limits — [Architecture L1913–L1917](ARCHITECTURE.md#L1913-L1917)
+  - [ ] 16.2.5 Define host response and trace limits — [Architecture L1919–L1923](ARCHITECTURE.md#L1919-L1923)
+  - [ ] 16.2.6 Define safe cleanup invariant — [Architecture L1925–L1929](ARCHITECTURE.md#L1925-L1929)
+  - [ ] 16.2.7 Test adversarial cases — [Architecture L1931–L1935](ARCHITECTURE.md#L1931-L1935)
+
+## 17. Independent testing and performance
+
+- [ ] 17.1 Independent conformance and test architecture — [Architecture L1941–L1943](ARCHITECTURE.md#L1941-L1943)
+  - [ ] 17.1.1 Build standalone runtime test harness — [Architecture L1945–L1949](ARCHITECTURE.md#L1945-L1949)
+  - [ ] 17.1.2 Build independent reference evaluator — [Architecture L1951–L1955](ARCHITECTURE.md#L1951-L1955)
+  - [ ] 17.1.3 Build independent IR byte and CFG worksheets — [Architecture L1957–L1961](ARCHITECTURE.md#L1957-L1961)
+  - [ ] 17.1.4 Build metadata and resolver tests — [Architecture L1963–L1967](ARCHITECTURE.md#L1963-L1967)
+  - [ ] 17.1.5 Build verifier positive/negative matrix — [Architecture L1969–L1973](ARCHITECTURE.md#L1969-L1973)
+  - [ ] 17.1.6 Build runtime differential matrix — [Architecture L1975–L1979](ARCHITECTURE.md#L1975-L1979)
+  - [ ] 17.1.7 Build property and fuzz tests — [Architecture L1981–L1985](ARCHITECTURE.md#L1981-L1985)
+  - [ ] 17.1.8 Publish reproducible conformance report — [Architecture L1987–L1991](ARCHITECTURE.md#L1987-L1991)
+
+- [ ] 17.2 Capability, isolation and resource tests — [Architecture L1993–L1995](ARCHITECTURE.md#L1993-L1995)
+  - [ ] 17.2.1 Build instrumented mock host adapters — [Architecture L1997–L2001](ARCHITECTURE.md#L1997-L2001)
+  - [ ] 17.2.2 Test inspect/resolve/verify no-effect guarantees — [Architecture L2003–L2007](ARCHITECTURE.md#L2003-L2007)
+  - [ ] 17.2.3 Test capability attenuation — [Architecture L2009–L2013](ARCHITECTURE.md#L2009-L2013)
+  - [ ] 17.2.4 Test fuel and dynamic work boundaries — [Architecture L2015–L2019](ARCHITECTURE.md#L2015-L2019)
+  - [ ] 17.2.5 Test memory and depth boundaries — [Architecture L2021–L2025](ARCHITECTURE.md#L2021-L2025)
+  - [ ] 17.2.6 Test deadline and blocked operation — [Architecture L2027–L2031](ARCHITECTURE.md#L2027-L2031)
+  - [ ] 17.2.7 Test isolation per optional target — [Architecture L2033–L2037](ARCHITECTURE.md#L2033-L2037)
+  - [ ] 17.2.8 Publish separate security and resource evidence — [Architecture L2039–L2043](ARCHITECTURE.md#L2039-L2043)
+
+- [ ] 17.3 Performance and memory benchmarks — [Architecture L2045–L2047](ARCHITECTURE.md#L2045-L2047)
+  - [ ] 17.3.1 Define workloads and seeds — [Architecture L2049–L2053](ARCHITECTURE.md#L2049-L2053)
+  - [ ] 17.3.2 Measure preparation and verifier separately — [Architecture L2055–L2059](ARCHITECTURE.md#L2055-L2059)
+  - [ ] 17.3.3 Measure interpreter dispatch and arithmetic — [Architecture L2061–L2065](ARCHITECTURE.md#L2061-L2065)
+  - [ ] 17.3.4 Measure memory and allocation overhead — [Architecture L2067–L2071](ARCHITECTURE.md#L2067-L2071)
+  - [ ] 17.3.5 Measure cancellation responsiveness — [Architecture L2073–L2077](ARCHITECTURE.md#L2073-L2077)
+  - [ ] 17.3.6 Compare optional targets under matched guarantees — [Architecture L2079–L2083](ARCHITECTURE.md#L2079-L2083)
+  - [ ] 17.3.7 Publish reproducible benchmarks — [Architecture L2085–L2089](ARCHITECTURE.md#L2085-L2089)
+
+## 18. Release and future compiler scope
+
+- [ ] 18.1 Release, compatibility and optional compiler paths — [Architecture L2095–L2097](ARCHITECTURE.md#L2095-L2097)
+  - [ ] 18.1.1 Define release evidence manifest — [Architecture L2099–L2103](ARCHITECTURE.md#L2099-L2103)
+  - [ ] 18.1.2 Publish R1/R2 metadata and resolver gate — [Architecture L2105–L2109](ARCHITECTURE.md#L2105-L2109)
+  - [ ] 18.1.3 Publish R3 verifier gate — [Architecture L2111–L2115](ARCHITECTURE.md#L2111-L2115)
+  - [ ] 18.1.4 Publish R4/R5 execution gate — [Architecture L2117–L2121](ARCHITECTURE.md#L2117-L2121)
+  - [ ] 18.1.5 Define old/new IR compatibility matrix — [Architecture L2123–L2127](ARCHITECTURE.md#L2123-L2127)
+  - [ ] 18.1.6 Review optional frontend/compiler design — [Architecture L2129–L2133](ARCHITECTURE.md#L2129-L2133)
+  - [ ] 18.1.7 Publish package only on owner approval — [Architecture L2135–L2139](ARCHITECTURE.md#L2135-L2139)
+
+## 19. Open runtime decisions
+
+- [ ] 19.1 Persistent runtime decision register — [Architecture L2145–L2147](ARCHITECTURE.md#L2145-L2147)
+  - [ ] 19.1.1 Resolve RTD-001 — Language, build and module architecture — [Architecture L2149–L2153](ARCHITECTURE.md#L2149-L2153)
+  - [ ] 19.1.2 Resolve RTD-002 — Runtime version and capability matrix — [Architecture L2155–L2159](ARCHITECTURE.md#L2155-L2159)
+  - [ ] 19.1.3 Resolve RTD-003 — FUNCTION/FUNCTION_REF wire activation — [Architecture L2161–L2165](ARCHITECTURE.md#L2161-L2165)
+  - [ ] 19.1.4 Resolve RTD-004 — Function registry identity and scope — [Architecture L2167–L2171](ARCHITECTURE.md#L2167-L2171)
+  - [ ] 19.1.5 Resolve RTD-005 — Signature and canonical type identity — [Architecture L2173–L2177](ARCHITECTURE.md#L2173-L2177)
+  - [ ] 19.1.6 Resolve RTD-006 — Pinned versus constrained references — [Architecture L2179–L2183](ARCHITECTURE.md#L2179-L2183)
+  - [ ] 19.1.7 Resolve RTD-007 — Implementation descriptor grammar — [Architecture L2185–L2189](ARCHITECTURE.md#L2185-L2189)
+  - [ ] 19.1.8 Resolve RTD-008 — Dependency constraint and catalog policy — [Architecture L2191–L2195](ARCHITECTURE.md#L2191-L2195)
+  - [ ] 19.1.9 Resolve RTD-009 — Deterministic target selection — [Architecture L2197–L2201](ARCHITECTURE.md#L2197-L2201)
+  - [ ] 19.1.10 Resolve RTD-010 — Closure capture grammar — [Architecture L2203–L2207](ARCHITECTURE.md#L2203-L2207)
+  - [ ] 19.1.11 Resolve RTD-011 — Reference capture snapshot and lifetime — [Architecture L2209–L2213](ARCHITECTURE.md#L2209-L2213)
+  - [ ] 19.1.12 Resolve RTD-012 — Stack versus register/SSA machine — [Architecture L2215–L2219](ARCHITECTURE.md#L2215-L2219)
+  - [ ] 19.1.13 Resolve RTD-013 — IR envelope and opcode allocation — [Architecture L2221–L2225](ARCHITECTURE.md#L2221-L2225)
+  - [ ] 19.1.14 Resolve RTD-014 — Branch target and unreachable code — [Architecture L2227–L2231](ARCHITECTURE.md#L2227-L2231)
+  - [ ] 19.1.15 Resolve RTD-015 — Constant/local and initialization policy — [Architecture L2233–L2237](ARCHITECTURE.md#L2233-L2237)
+  - [ ] 19.1.16 Resolve RTD-016 — Instruction semantics and type effects — [Architecture L2239–L2243](ARCHITECTURE.md#L2239-L2243)
+  - [ ] 19.1.17 Resolve RTD-017 — Abstract type joins and return validation — [Architecture L2245–L2249](ARCHITECTURE.md#L2245-L2249)
+  - [ ] 19.1.18 Resolve RTD-018 — Verifier work and artifact sealing — [Architecture L2251–L2255](ARCHITECTURE.md#L2251-L2255)
+  - [ ] 19.1.19 Resolve RTD-019 — Interpreter and call frame model — [Architecture L2257–L2261](ARCHITECTURE.md#L2257-L2261)
+  - [ ] 19.1.20 Resolve RTD-020 — Integer arithmetic and width growth — [Architecture L2263–L2267](ARCHITECTURE.md#L2263-L2267)
+  - [ ] 19.1.21 Resolve RTD-021 — Decimal/float/temporal semantics — [Architecture L2269–L2273](ARCHITECTURE.md#L2269-L2273)
+  - [ ] 19.1.22 Resolve RTD-022 — Nested and special logical type operations — [Architecture L2275–L2279](ARCHITECTURE.md#L2275-L2279)
+  - [ ] 19.1.23 Resolve RTD-023 — Versioned base and dynamic fuel schedule — [Architecture L2281–L2285](ARCHITECTURE.md#L2281-L2285)
+  - [ ] 19.1.24 Resolve RTD-024 — Memory accounting and ownership — [Architecture L2287–L2291](ARCHITECTURE.md#L2287-L2291)
+  - [ ] 19.1.25 Resolve RTD-025 — Depth and nested budget propagation — [Architecture L2293–L2297](ARCHITECTURE.md#L2293-L2297)
+  - [ ] 19.1.26 Resolve RTD-026 — Deadline, cancellation and scheduling — [Architecture L2299–L2303](ARCHITECTURE.md#L2299-L2303)
+  - [ ] 19.1.27 Resolve RTD-027 — Capability identity and scope — [Architecture L2305–L2309](ARCHITECTURE.md#L2305-L2309)
+  - [ ] 19.1.28 Resolve RTD-028 — Attenuation, reentry and revocation — [Architecture L2311–L2315](ARCHITECTURE.md#L2311-L2315)
+  - [ ] 19.1.29 Resolve RTD-029 — Host adapter and effect semantics — [Architecture L2317–L2321](ARCHITECTURE.md#L2317-L2321)
+  - [ ] 19.1.30 Resolve RTD-030 — Isolation and trusted computing base — [Architecture L2323–L2327](ARCHITECTURE.md#L2323-L2327)
+  - [ ] 19.1.31 Resolve RTD-031 — Deterministic mode and environmental input — [Architecture L2329–L2333](ARCHITECTURE.md#L2329-L2333)
+  - [ ] 19.1.32 Resolve RTD-032 — Cache/optimization and metering — [Architecture L2335–L2339](ARCHITECTURE.md#L2335-L2339)
+  - [ ] 19.1.33 Resolve RTD-033 — WASM embedding and limits — [Architecture L2341–L2345](ARCHITECTURE.md#L2341-L2345)
+  - [ ] 19.1.34 Resolve RTD-034 — Native ABI and isolation — [Architecture L2347–L2351](ARCHITECTURE.md#L2347-L2351)
+  - [ ] 19.1.35 Resolve RTD-035 — Expression/lazy/external/remote scope — [Architecture L2353–L2357](ARCHITECTURE.md#L2353-L2357)
+  - [ ] 19.1.36 Resolve RTD-036 — DB UDF and transaction integration — [Architecture L2359–L2363](ARCHITECTURE.md#L2359-L2363)
+  - [ ] 19.1.37 Resolve RTD-037 — Core-only preservation and migration — [Architecture L2365–L2369](ARCHITECTURE.md#L2365-L2369)
+  - [ ] 19.1.38 Resolve RTD-038 — Public API/ABI and ownership — [Architecture L2371–L2375](ARCHITECTURE.md#L2371-L2375)
+  - [ ] 19.1.39 Resolve RTD-039 — Diagnostic taxonomy and trap policy — [Architecture L2377–L2381](ARCHITECTURE.md#L2377-L2381)
+  - [ ] 19.1.40 Resolve RTD-040 — Independent security/resource test oracle — [Architecture L2383–L2387](ARCHITECTURE.md#L2383-L2387)
+  - [ ] 19.1.41 Resolve RTD-041 — Benchmark and release gate — [Architecture L2389–L2393](ARCHITECTURE.md#L2389-L2393)
+
+## 20. Historical fixture and source traceability
+
+- [ ] 20.1 Original named fixture traceability — [Architecture L2399–L2401](ARCHITECTURE.md#L2399-L2401)
+  - [x] 20.1.1 Map proposed fixture inspect-reference — baseline documentation/mapping — [Architecture L2403–L2407](ARCHITECTURE.md#L2403-L2407)
+  - [ ] 20.1.2 Approve and execute inspect-reference — [Architecture L2409–L2413](ARCHITECTURE.md#L2409-L2413)
+  - [x] 20.1.3 Map proposed fixture missing-dependency — baseline documentation/mapping — [Architecture L2415–L2419](ARCHITECTURE.md#L2415-L2419)
+  - [ ] 20.1.4 Approve and execute missing-dependency — [Architecture L2421–L2425](ARCHITECTURE.md#L2421-L2425)
+  - [x] 20.1.5 Map proposed fixture incompatible-implementation — baseline documentation/mapping — [Architecture L2427–L2431](ARCHITECTURE.md#L2427-L2431)
+  - [ ] 20.1.6 Approve and execute incompatible-implementation — [Architecture L2433–L2437](ARCHITECTURE.md#L2433-L2437)
+  - [x] 20.1.7 Map proposed fixture ambiguous-function-id — baseline documentation/mapping — [Architecture L2439–L2443](ARCHITECTURE.md#L2439-L2443)
+  - [ ] 20.1.8 Approve and execute ambiguous-function-id — [Architecture L2445–L2449](ARCHITECTURE.md#L2445-L2449)
+  - [x] 20.1.9 Map proposed fixture verify-add — baseline documentation/mapping — [Architecture L2451–L2455](ARCHITECTURE.md#L2451-L2455)
+  - [ ] 20.1.10 Approve and execute verify-add — [Architecture L2457–L2461](ARCHITECTURE.md#L2457-L2461)
+  - [x] 20.1.11 Map proposed fixture invalid-instruction — baseline documentation/mapping — [Architecture L2463–L2467](ARCHITECTURE.md#L2463-L2467)
+  - [ ] 20.1.12 Approve and execute invalid-instruction — [Architecture L2469–L2473](ARCHITECTURE.md#L2469-L2473)
+  - [x] 20.1.13 Map proposed fixture invalid-target — baseline documentation/mapping — [Architecture L2475–L2479](ARCHITECTURE.md#L2475-L2479)
+  - [ ] 20.1.14 Approve and execute invalid-target — [Architecture L2481–L2485](ARCHITECTURE.md#L2481-L2485)
+  - [x] 20.1.15 Map proposed fixture inconsistent-join — baseline documentation/mapping — [Architecture L2487–L2491](ARCHITECTURE.md#L2487-L2491)
+  - [ ] 20.1.16 Approve and execute inconsistent-join — [Architecture L2493–L2497](ARCHITECTURE.md#L2493-L2497)
+  - [x] 20.1.17 Map proposed fixture invalid-return — baseline documentation/mapping — [Architecture L2499–L2503](ARCHITECTURE.md#L2499-L2503)
+  - [ ] 20.1.18 Approve and execute invalid-return — [Architecture L2505–L2509](ARCHITECTURE.md#L2505-L2509)
+  - [x] 20.1.19 Map proposed fixture wide-add — baseline documentation/mapping — [Architecture L2511–L2515](ARCHITECTURE.md#L2511-L2515)
+  - [ ] 20.1.20 Approve and execute wide-add — [Architecture L2517–L2521](ARCHITECTURE.md#L2517-L2521)
+  - [x] 20.1.21 Map proposed fixture denied-host-call — baseline documentation/mapping — [Architecture L2523–L2527](ARCHITECTURE.md#L2523-L2527)
+  - [ ] 20.1.22 Approve and execute denied-host-call — [Architecture L2529–L2533](ARCHITECTURE.md#L2529-L2533)
+  - [x] 20.1.23 Map proposed fixture instruction-boundary — baseline documentation/mapping — [Architecture L2535–L2539](ARCHITECTURE.md#L2535-L2539)
+  - [ ] 20.1.24 Approve and execute instruction-boundary — [Architecture L2541–L2545](ARCHITECTURE.md#L2541-L2545)
+  - [x] 20.1.25 Map proposed fixture nested-budget — baseline documentation/mapping — [Architecture L2547–L2551](ARCHITECTURE.md#L2547-L2551)
+  - [ ] 20.1.26 Approve and execute nested-budget — [Architecture L2553–L2557](ARCHITECTURE.md#L2553-L2557)
+  - [x] 20.1.27 Map proposed fixture large-value — baseline documentation/mapping — [Architecture L2559–L2563](ARCHITECTURE.md#L2559-L2563)
+  - [ ] 20.1.28 Approve and execute large-value — [Architecture L2565–L2569](ARCHITECTURE.md#L2565-L2569)
+  - [x] 20.1.29 Map proposed fixture deadline — baseline documentation/mapping — [Architecture L2571–L2575](ARCHITECTURE.md#L2571-L2575)
+  - [ ] 20.1.30 Approve and execute deadline — [Architecture L2577–L2581](ARCHITECTURE.md#L2577-L2581)
+  - [x] 20.1.31 Map proposed fixture repeat-pure-call — baseline documentation/mapping — [Architecture L2583–L2587](ARCHITECTURE.md#L2583-L2587)
+  - [ ] 20.1.32 Approve and execute repeat-pure-call — [Architecture L2589–L2593](ARCHITECTURE.md#L2589-L2593)
+
+- [x] 20.2 Historical design source traceability — [Architecture L2595–L2597](ARCHITECTURE.md#L2595-L2597)
+  - [x] 20.2.1 Map DESIGN §37 — DDM Function System — baseline documentation/mapping — [Architecture L2599–L2603](ARCHITECTURE.md#L2599-L2603)
+  - [x] 20.2.2 Map DESIGN §38 — DDM-IR and Runtime — baseline documentation/mapping — [Architecture L2605–L2609](ARCHITECTURE.md#L2605-L2609)
+  - [x] 20.2.3 Map DESIGN §60 — Security and safe binary parsing — baseline documentation/mapping — [Architecture L2611–L2615](ARCHITECTURE.md#L2611-L2615)
+  - [x] 20.2.4 Map DESIGN §61 — Error model — baseline documentation/mapping — [Architecture L2617–L2621](ARCHITECTURE.md#L2617-L2621)
+  - [x] 20.2.5 Map DESIGN §62 — Compatibility and versioning — baseline documentation/mapping — [Architecture L2623–L2627](ARCHITECTURE.md#L2623-L2627)
+
