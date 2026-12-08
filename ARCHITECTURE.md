@@ -228,6 +228,31 @@ Count resolver, loader, network, host, runtime dispatch and DB transaction entry
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
 
+##### 2.1.7.1. Instrument inert file opening
+
+Count invocation, dependency resolution, native loading, host calls and network attempts separately.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 2.1.7.2. Inspect unavailable implementation metadata
+
+Retain valid declaration even when runtime or target is not installed; no resolution attempt.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 2.1.7.3. Exercise nested function references
+
+RECORD/LIST/closure and computed-schema declarations remain inert during traversal, hashing and validation.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 2.1.7.4. Verify all counters remain zero
+
+Independent harness fails if any executable resolver or adapter entered.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+
 ### 2.2. Signatures and type constraints
 
 DDM logical types are preserved; ABI and physical widths are not logical signature identity. Optional parameter semantics require explicit version.
@@ -392,6 +417,31 @@ Check identity, version, platform, digest and policy; explicit no match or ambig
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
 
+##### 3.2.4.1. Match stable dependency identity first
+
+Display-name collision never substitutes a different namespace or resource.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 3.2.4.2. Filter version and target constraints
+
+Use explicit version rule, ABI and architecture; report each ineligible candidate safely.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 3.2.4.3. Verify concrete digest against immutable bytes
+
+Do not trust catalog labels; absent required digest or mismatch rejects.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 3.2.4.4. Resolve ambiguous candidates explicitly
+
+Use approved deterministic tie rule or report ambiguity; no implicit newest or downloads.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+
 #### 3.2.5. Define transitive dependency graph and cycle policy
 
 Bounded graph; distinguish legal function recursion from unsupported initialization cycles.
@@ -438,6 +488,31 @@ Freeze concrete versions/digests, signature, closure identity and policy fingerp
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
 
+##### 3.3.4.1. Pin exact implementation bytes
+
+Verify content digest and retain immutable copy/backing; no mutable path lookup at execution.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 3.3.4.2. Pin concrete transitive dependencies
+
+Freeze identities, versions, type context and hashes; bounded graph and cycles.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 3.3.4.3. Bind signature and captured environment
+
+Exact typed args and capture identity, snapshot policy and compatible IR version.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 3.3.4.4. Record policy assumptions
+
+Bind verifier revision and enforcement profile, but never turn prepared artifact into a reusable grant.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+
 #### 3.3.5. Define pre-execution fallback policy
 
 Only when no effect has occurred and caller permits; no fallback after invocation starts.
@@ -481,6 +556,31 @@ Exact typed bytes/context, immutable snapshot or explicit copy; preserve NULL/MI
 Stable document/record identity, snapshot and generation; resolve only explicit preparation/invocation.
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
+
+##### 4.1.3.1. Resolve captured logical reference only on explicit call
+
+Validate stable identity, generation, permitted resource scope and requested binding.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 4.1.3.2. Pin required snapshot
+
+Retain old snapshot when available and authorized; otherwise fail rather than silently read current value.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 4.1.3.3. Validate captured target type and lifetime
+
+Stable reference resolution, exact descriptor and retained backing, no dangling host pointer.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 4.1.3.4. Test relocated or deleted DB record
+
+Old pinned snapshot sees intended value; unavailable binding rejects; no automatic DB mutation.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
 
 #### 4.1.4. Define saved versus current snapshot policy
 
@@ -577,6 +677,31 @@ Approved logical types and context; no new integer width Type IDs.
 Opcode/operand widths and ordering, unknown required rejects, no numeric opcode assignments by this document.
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
+
+##### 5.1.4.1. Define opcode table fields
+
+Instruction ID, operand descriptors, version/feature, abstract effects and cost class.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 5.1.4.2. Define complete operand boundaries
+
+Fixed/variable lengths per approved grammar; checked size and canonical policy, no guessed opcode skip.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 5.1.4.3. Define required-feature and unknown-opcode rejection
+
+Unknown executable semantics prevent verification; optional debug data only safely bounded.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 5.1.4.4. Publish independently derived byte worksheet
+
+No numeric opcode allocation in this architecture; fixtures after reviewed spec.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
 
 #### 5.1.5. Define branch target representation
 
@@ -764,11 +889,61 @@ Table-driven operand width and range, no out-of-bound load, reject truncation an
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
 
+##### 7.1.2.1. Decode opcode with checked cursor
+
+Read only admitted bytes, reject unknown required opcode and preserve precise body offset.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.1.2.2. Decode each operand using its approved descriptor
+
+Checked count/width, no host narrowing or arithmetic overflow.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.1.2.3. Validate end of instruction
+
+Record immutable decoded representation and exact next offset; no partial decoded operation published.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.1.2.4. Test truncation at every operand boundary
+
+Positive control and each missing byte; no verifier or dispatch over invalid input.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+
 #### 7.1.3. Build instruction boundary table
 
 Offset to ordinal map, checked count and exact final byte; branches only to approved instruction starts.
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
+
+##### 7.1.3.1. Collect instruction starts in bounded storage
+
+Reserve count and index memory before insertion; monotonic checked offsets.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.1.3.2. Resolve target against exact boundary map
+
+Reject inside opcode/operand, negative/outside target and implicit end jump.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.1.3.3. Validate complete body consumption
+
+No trailing undecoded bytes; explicit optional metadata separate.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.1.3.4. Test targets immediately before and after valid boundary
+
+Accept only actual instruction starts; error includes source and target when allowed.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
 
 #### 7.1.4. Validate every encoded operand
 
@@ -788,6 +963,31 @@ Bind immutable exact bytes and signature; never verify mutable shared buffer the
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
 
+##### 7.1.6.1. Retain code content immutably during verification
+
+Copy or pin immutable validated backing; caller cannot mutate after digest check.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.1.6.2. Bind exact type and signature contexts
+
+Include schema/custom registry identity and version in verified artifact.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.1.6.3. Bind dependency digests and verifier version
+
+No substitute same-name implementation or stale verifier cache.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.1.6.4. Verify execution uses sealed artifact
+
+Public API cannot forge verified status; changed bytes require fresh preparation and verification.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+
 #### 7.1.7. Test structural verifier fixtures
 
 Truncated immediate, invalid target boundary ±1, unknown required instruction, trailing bytes and invalid local index.
@@ -804,6 +1004,31 @@ Leaders, successors, predecessors, entry and terminal paths, checked edges/count
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
 
+##### 7.2.1.1. Identify leaders and terminal instructions
+
+Entry, valid branch targets and following instruction where allowed; no implicit falloff.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.2.1.2. Construct checked successor/predecessor sets
+
+Deduplicate edges without changing semantics, bound count and block indices.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.2.1.3. Mark reachability from entry
+
+Iterative worklist, bounded visited state; structural validation still covers unreachable bytes.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.2.1.4. Test CFG independently
+
+Straight line, diamond, loop, unreachable block, invalid fallthrough and branch boundary.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+
 #### 7.2.2. Define abstract operand state
 
 Stack height and logical types, initialized local bits, declared call/result types and relevant effect facts.
@@ -816,11 +1041,80 @@ Pop required abstract types, push declared results, reject underflow and invalid
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
 
+##### 7.2.3.1. Require valid abstract stack inputs
+
+Check height and exact types before pop, no implicit coercion.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.2.3.2. Apply typed local effects
+
+STORE validates local type and sets initialized state; LOAD requires definite assignment.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.2.3.3. Apply opcode abstract output
+
+Push declared result types, enforce maximum stack and terminal paths.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.2.3.4. Compare transfer state to independent worksheet
+
+Each opcode family, wrong type, underflow and malformed local.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+
 #### 7.2.4. Implement join and definite assignment
 
 Exact compatible stack shape/type, intersection of initialized locals; no implicit coercion.
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
+
+##### 7.2.4.1. Compare incoming stack heights
+
+Any incompatible predecessor height fails at join before dispatch.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.2.4.2. Compare incoming logical types
+
+Exact type and relevant schema context or approved lattice; no inferred lossy widening.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.2.4.3. Intersect definite-initialization facts
+
+Local initialized only if initialized on every reachable predecessor; requeue on state change.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+###### 7.2.4.3.1. Verify definite assignment at two-path join
+
+One predecessor initializes local, other does not; joined local is uninitialized.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+###### 7.2.4.3.2. Verify loop-carried initialization
+
+Back edge must not make entry path appear initialized; converge conservatively.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+###### 7.2.4.3.3. Verify requeue on changed local state
+
+Previously analyzed successor revisited if intersection removes initialized bit.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+
+##### 7.2.4.4. Test diamond and loop join states
+
+Incompatible stack/type and uninitialized local path rejects; valid convergence accepted.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
 
 #### 7.2.5. Implement bounded worklist convergence
 
@@ -828,11 +1122,61 @@ Monotone finite lattice or reviewed limits, count state/edge transfers and memor
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
 
+##### 7.2.5.1. Define finite abstract state lattice
+
+Bound stack/locals/type contexts and monotonic joins; reject unsupported refinement.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.2.5.2. Charge each verifier transfer and edge
+
+Independent verification work budget, checked counters before processing.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.2.5.3. Bound worklist memory and revisit count
+
+Deduplicate pending work, reserve state memory, explicit exhaustion diagnostic.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.2.5.4. Test adversarial CFG and convergence
+
+Large branching/loop graph, tight limits, no invocation on verifier failure.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+
 #### 7.2.6. Verify every reachable return path
 
 Correct result count/type and stack discipline; reachable falloff rejects, divergent loop policy explicit.
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
+
+##### 7.2.6.1. Validate every reachable return type/count
+
+Check declared signature, extra stack rule and exact context.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.2.6.2. Reject reachable fallthrough
+
+Body end is not implicit return unless future approved grammar explicitly permits it.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.2.6.3. Define divergent control flow admission
+
+Verification does not prove termination; loops allowed only bounded at runtime.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.2.6.4. Test alternate invalid return
+
+One valid branch cannot hide incompatible result on another branch.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
 
 #### 7.2.7. Define unreachable code policy
 
@@ -873,6 +1217,31 @@ Required effects must be declared; verifier never grants actual authority.
 Include IR version, bytes/digest, type context, bound dependencies, verifier revision and approved features.
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
+
+##### 7.3.4.1. Make artifact construction private
+
+Only verifier may create sealed representation, public caller cannot toggle trusted flag.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.3.4.2. Store immutable verification identity
+
+Exact code and bound deps/type contexts, IR and verifier revisions, feature/policy assumptions.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.3.4.3. Preserve backing lifetime
+
+Retain immutable buffers while artifact exists; no borrowed mutable code pointer.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 7.3.4.4. Test forged or stale artifact rejection
+
+Invalid handles, changed policy assumptions and content mismatch prevent dispatch.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
 
 #### 7.3.5. Define verification cache key
 
@@ -918,11 +1287,61 @@ Frame stack, value arena, shared budgets, effective grants and cancellation toke
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
 
+##### 8.1.3.1. Create fresh invocation budget and frame arena
+
+Per-call state isolated, shared global reservations checked.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 8.1.3.2. Bind authorized effective grants
+
+Host-issued invocation scope and cancellation token, no ambient authority.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 8.1.3.3. Bind immutable verified artifact and args
+
+Validate handles/type/lifetime; no re-resolution against mutable catalog.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 8.1.3.4. Ensure cleanup on failed setup
+
+Release partial reservations, no body or adapter entered.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+
 #### 8.1.4. Implement dispatch loop
 
 Checked instruction ordinal, charge before work, execute verified semantics and explicit PC update.
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
+
+##### 8.1.4.1. Fetch verified instruction by checked ordinal
+
+PC within sealed table, no reinterpretation of arbitrary memory.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 8.1.4.2. Compute and reserve semantic work
+
+Charge base and dynamic size-dependent work before effect or allocation.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 8.1.4.3. Execute one admitted instruction
+
+Typed operands, explicit next PC, structured trap and cancellation checkpoints.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 8.1.4.4. Test dispatcher and budget order
+
+Unknown/unverified instruction never runs; insufficient fuel fails before work; no fallthrough.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
 
 #### 8.1.5. Implement operand stack and locals
 
@@ -963,6 +1382,31 @@ Function identity, PC, locals, operand base, bound captures and remaining shared
 Verified target, typed args, charge frame and depth before entry, exact return placement.
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
+
+##### 8.2.2.1. Validate callee target and arguments
+
+Exact sealed dependency/signature, effective policy and type context.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 8.2.2.2. Check depth before entering frame
+
+Root convention and remaining shared budget, reserve frame bytes.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 8.2.2.3. Attenuate grants and share resource ledger
+
+No independent allowance reset or inherited ambient authority.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 8.2.2.4. Restore continuation and typed result
+
+Pop frame safely, return exact declared values or unwind terminal trap.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
 
 #### 8.2.3. Implement recursion guard
 
@@ -1008,11 +1452,61 @@ Checked machine-width add/sub/mul and compare, promote before overflow, never UB
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
 
+##### 9.1.1.1. Check native operands fit
+
+Preserve source width and type; use only proven representable values.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 9.1.1.2. Check result before native operation
+
+Avoid signed overflow, unsigned wrap and invalid shifts; fallback before loss.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 9.1.1.3. Promote to arbitrary precision when necessary
+
+Same logical INT/UINT, no hidden float conversion.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 9.1.1.4. Verify native versus big fallback
+
+Boundary ±1, 255→256, machine max and negative signed limits.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+
 #### 9.1.2. Implement arbitrary-precision fallback
 
 Public core arithmetic or reviewed bigint library, explicit ownership and bounded allocation.
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
+
+##### 9.1.2.1. Estimate result and scratch size
+
+Checked limb arithmetic, multiplication upper bound, division/shift work estimates.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 9.1.2.2. Reserve budget before bigint allocation
+
+Include source/result/scratch and capacity growth; fail before disallowed allocation.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 9.1.2.3. Compute exact logical result
+
+Reviewed bigint implementation and sign/zero rules, cancellation where work may be long.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 9.1.2.4. Preserve raw input identity and output type
+
+No in-place mutation of captured or aliased values; exact result comparison.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
 
 #### 9.1.3. Define signed and unsigned subtraction policy
 
@@ -1156,11 +1650,61 @@ Base cost per opcode, dynamic formulas by operand/result size, fixed determinist
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
 
+##### 10.1.1.1. Version base cost schedule
+
+Every supported instruction has positive or explicitly justified cost; no zero-cost execution cycle.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 10.1.1.2. Define operand-size work charge
+
+Bigint limbs, collection size, compare/copy/hash and host marshalling; formula checked against allowed implementation work.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 10.1.1.3. Define cost admission and failure semantics
+
+Rejected work charging/refunds explicit, no bypass via caught errors.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 10.1.1.4. Publish independent cost fixtures
+
+Straight-line total C and dynamic operand cases, exact schedule revision.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+
 #### 10.1.2. Implement checked charge arithmetic
 
 Saturating/rejecting overflow, budget decrement only after admission, never wrap fuel.
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
+
+##### 10.1.2.1. Check cost arithmetic without wrap
+
+Checked addition/multiplication or saturate to reject; no negative budget.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 10.1.2.2. Reserve sufficient remaining fuel before work
+
+Atomic debit in shared ledger; no execution if cost exceeds remaining.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 10.1.2.3. Ensure failed charge leaves defined state
+
+No side effects, stable exhaustion status, no hidden reset.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 10.1.2.4. Test C−1/C/C+1
+
+Verify counters, expected result, zero work entry on insufficient budget.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
 
 #### 10.1.3. Charge loop and branch dispatch
 
@@ -1174,6 +1718,31 @@ Size-dependent bound for multiply/divide/compare/copy/hash/traversal, preflight 
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
 
+##### 10.1.4.1. Charge bigint by operand size
+
+Bound compare/add/mul/div/shift independently; no flat instruction count for unbounded arithmetic.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 10.1.4.2. Charge collection and string traversal
+
+Count elements/bytes, copy and hashing work before allocation or processing.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 10.1.4.3. Meter long operations in bounded chunks
+
+Check deadline/cancellation and shared budget; algorithm must honor declared cost model.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 10.1.4.4. Verify large operand exhaustion
+
+Small instruction count but large dynamic charge, reject before expensive work.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+
 #### 10.1.5. Define rejected work and refund policy
 
 Explicit charge for validation/failed operation, no exploit via repeated failure.
@@ -1185,6 +1754,50 @@ Explicit charge for validation/failed operation, no exploit via repeated failure
 Callee consumes same remaining allowance, no reset or independent unbounded child budget.
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
+
+##### 10.1.6.1. Pass one shared fuel ledger to nested calls
+
+Child cannot reset or clone remaining allowance.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+###### 10.1.6.1.1. Debit caller and callee from one ledger
+
+Total consumed cost equals caller plus all nested work; no duplication of allowance.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+###### 10.1.6.1.2. Reject exhausted ledger before callee effect
+
+Body and host entry counters unchanged when shared allowance insufficient.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+###### 10.1.6.1.3. Verify fresh independent call
+
+New authorized invocation receives newly configured budget; no stale state or leakage.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+
+##### 10.1.6.2. Charge call and frame overhead
+
+Before callee entry; depth and memory checked separately.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 10.1.6.3. Propagate terminal exhaustion through caller
+
+No handler can regain spent fuel or start unbudgeted child.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 10.1.6.4. Test nested and recursive limit crossing
+
+Caller consumes most budget; child fails at exact boundary; next independent call fresh.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
 
 #### 10.1.7. Test below/at/above boundaries
 
@@ -1207,6 +1820,31 @@ Per-invocation arena, shared immutable artifact, pinned backing, scratch and hos
 Checked requested size, arithmetic and quota, release reservation on failure, no overcommit.
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
+
+##### 10.2.2.1. Compute allocation extent before reserve
+
+Checked count*stride/capacity, metadata and scratch included.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 10.2.2.2. Acquire invocation and global quota
+
+Atomic reservation against both, no bypass via shared backing or adapter.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 10.2.2.3. Allocate only after reservation
+
+On failure release reservation and report structured resource error.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 10.2.2.4. Verify peak reallocation and nested pressure
+
+Count old+new buffers simultaneously, no unaccounted temporary capacity.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
 
 #### 10.2.3. Implement bounded value arena
 
@@ -1247,6 +1885,31 @@ Monotonic deadline is environmental, not deterministic instruction count. Cooper
 Monotonic source, checked duration, dispatch and long operation checkpoints, controlled clock tests.
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
+
+##### 10.3.1.1. Use monotonic deadline source
+
+No wall-clock jumps, checked duration and overflow.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 10.3.1.2. Define exact cancellation checkpoints
+
+Dispatch, before host effect, loop/chunk and long operation boundaries.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 10.3.1.3. Use controlled clock in conformance
+
+No flaky sleep-based deterministic deadline oracle.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 10.3.1.4. Document cooperative limits
+
+Noncooperative adapter ineligible or isolated; no strict preemption claim without proof.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
 
 #### 10.3.2. Implement cancellation token propagation
 
@@ -1310,17 +1973,111 @@ Caller grant ∩ host policy ∩ function needs ∩ parent delegation, never uni
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
 
+##### 11.1.3.1. Compute host and caller intersection
+
+Operation/resource scope and limits; no broadening from declared metadata.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 11.1.3.2. Intersect parent delegation
+
+Child receives only permitted subset, bounded shared resources.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 11.1.3.3. Preserve explicit denial on unknown scope
+
+No implicit wildcard or fallback identity.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 11.1.3.4. Test non-escalation oracle
+
+Parent denied operation stays denied to every descendant; adapter entry zero.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+
 #### 11.1.4. Define preflight required capability checks
 
 Reject missing mandatory grants before entering body/adapter; optional capability behavior explicit.
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
 
+##### 11.1.4.1. Enumerate mandatory required capabilities
+
+Include transitive effects and chosen target initialization needs.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 11.1.4.2. Check grants before invocation and instantiation
+
+Missing mandatory operation denies before body or start function.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+###### 11.1.4.2.1. Deny before VM entry
+
+Mandatory capability absent prevents first instruction dispatch.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+###### 11.1.4.2.2. Deny before module instantiation
+
+WASM start function and native module initialization cannot run before authorization.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+###### 11.1.4.2.3. Verify zero loader and adapter calls
+
+Independent counters confirm denial before loading or host effect.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+
+##### 11.1.4.3. Return stage-specific denial
+
+No automatic alternate target after effects; no disclosure of credentials.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 11.1.4.4. Verify zero entry and zero effect
+
+Instrument dispatcher/loader/adapter and compare counters independently.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+
 #### 11.1.5. Define operation-time recheck
 
 Scope, revocation and remaining budget before host effect; no metadata or verified artifact grants authority.
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
+
+##### 11.1.5.1. Check actual operation and resource scope
+
+Typed request validated against current invocation grant.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 11.1.5.2. Check revocation and resource ledger
+
+Synchronize authorization and effect boundary; define revocation race contract.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 11.1.5.3. Reserve host operation work and output budget
+
+Deny before adapter entry when requested operation cannot be bounded.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 11.1.5.4. Test wrong scope and revoked grant
+
+Zero adapter calls, structured denial and no external resolution.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
 
 #### 11.1.6. Define delegation and attenuation
 
@@ -1356,11 +2113,61 @@ Denied request yields zero adapter calls and no side effects; trace proves order
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
 
+##### 11.2.3.1. Validate typed request before adapter
+
+Size/schema and capability ID checked; malformed input never enters adapter.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 11.2.3.2. Authorize exact resource/action
+
+Effective grant and policy, no string-derived ambient authority.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 11.2.3.3. Invoke only through gated host interface
+
+No alternate dispatch route or fallback; bounded trace records order.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 11.2.3.4. Measure denial with independent counters
+
+Adapter entry and side effects both zero on preflight failure.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+
 #### 11.2.4. Define effect journal and result status
 
 No-effect, completed, partial/unknown effect; do not claim rollback of external action.
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
+
+##### 11.2.4.1. Distinguish no-effect from completed effect
+
+Authorization failure before entry versus successful adapter result.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 11.2.4.2. Represent partial or unknown outcomes
+
+Timeout/crash after entry may have effects; no false rollback.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 11.2.4.3. Require explicit retry contract
+
+Idempotency tokens and host guarantees where supported; never blind repeat.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 11.2.4.4. Test effect before response loss
+
+Report unknown outcome and no automatic fallback to different implementation.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
 
 #### 11.2.5. Define adapter error and exception mapping
 
@@ -1452,6 +2259,31 @@ Time/random/host response supplied as typed pinned inputs or denied; generation 
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
 
+##### 12.1.3.1. Deny ambient clock and random access
+
+Pure deterministic profile gets no implicit time, entropy or locale.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 12.1.3.2. Bind explicit typed environmental inputs
+
+Pin values or approved recorded host responses and policy.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 12.1.3.3. Reject nondeterministic target or operation
+
+No claim of strict deterministic execution if capability cannot enforce.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 12.1.3.4. Verify repeated invocation
+
+Same exact inputs/deps/policy and semantic fuel produce same admitted result/error.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+
 #### 12.1.4. Define deterministic cost and errors
 
 Versioned semantic fuel, stable rejection precedence where specified, no scheduling dependence in pure result.
@@ -1485,6 +2317,31 @@ Prepared/verifier/code caches cannot transfer authority, extend lifetimes or byp
 Content, dependency, type/IR version and policy assumptions; grants checked per call.
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
+
+##### 12.2.1.1. Hash exact immutable code and signature
+
+Include registry/schema context and bound implementation/dependencies.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 12.2.1.2. Include IR/verifier and policy revisions
+
+Cache hit only when verification assumptions match.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 12.2.1.3. Do not cache grants as authorization
+
+Every invocation receives fresh effective host grant and budget.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 12.2.1.4. Test changed dependency and revoked grants
+
+Cache miss/reverify where needed; denial despite valid cached verification.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
 
 #### 12.2.2. Implement bounded cache eviction
 
@@ -1554,6 +2411,31 @@ Bound fuel/work, memory/table growth, compile/instantiate cost, deadlines and st
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
 
+##### 13.1.5.1. Validate resource policy before module instantiation
+
+Start code may execute; check grants/imports and limits first.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 13.1.5.2. Bound compile and instantiate work
+
+Separate preparation limits, memory/table/instance quotas and checked body size.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 13.1.5.3. Enforce execution fuel/deadline and host charges
+
+Target-specific limits; reject policy if enforcement not supported.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 13.1.5.4. Test start-function denial and growth limits
+
+No start/host effects before authorization, oversized memory/table fails safely.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+
 #### 13.1.6. Define trap mapping and cleanup
 
 Engine trap/resource/timeout, typed results validation and instance isolation, no unsafe fallback.
@@ -1587,6 +2469,31 @@ Explicit host authorization and allowlisted implementation, no automatic library
 OS process sandbox, bounded IPC/resources and no inherited ambient authority; refuse unsupported host.
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
+
+##### 13.2.3.1. Specify isolation worker trust boundary
+
+No inherited ambient credentials/handles by default, explicit allowed resources.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 13.2.3.2. Bound typed IPC and worker lifetime
+
+Checked message size, timeout/cancel and OS-specific enforcement.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 13.2.3.3. Reject unsupported sandbox capabilities
+
+No fall back to untrusted in-process native code.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 13.2.3.4. Test worker failure and isolation claims
+
+Crash, timeout, denied operation and resource cap; report platform limitations.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
 
 #### 13.2.4. Define native ABI marshalling
 
@@ -1677,6 +2584,31 @@ Explicit query evaluation, no implicit evaluation on raw read, result schema and
 Pure/deterministic/effect metadata, optimizer may reorder only proven safe, bounded per-query shared budget.
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
+
+##### 14.1.3.1. Bind UDF identity and signature to query snapshot
+
+Stable function/version/deps and schema revision, no implicit newest.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 14.1.3.2. Require pure deterministic effect contract for rewrites
+
+Optimizer cannot reorder volatile or effectful calls without proof.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 14.1.3.3. Share query resource budget
+
+Per-row and aggregate work bounded across invocations; cancellation propagates.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 14.1.3.4. Compare UDF query against independent result
+
+Exact logical types, repeated plan and budget failure, no auto invoke during recovery.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
 
 #### 14.1.4. Define transaction-bound mutation extension
 
@@ -2012,11 +2944,61 @@ Wrong scope, parent grant missing, revocation, nested/reentrant and forged token
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
 
+##### 17.2.3.1. Test absent capability and wrong scope
+
+Denial before adapter entry, independent count zero.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 17.2.3.2. Test nested attenuation
+
+Parent grant subset cannot be expanded by callee or reentrant call.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 17.2.3.3. Test revocation boundary
+
+Define in-flight effect status, deny new operations, no stale cached authority.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 17.2.3.4. Test forged host token and unsupported target
+
+Untrusted metadata not authority, no body/loader/adapter entry.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+
 #### 17.2.4. Test fuel and dynamic work boundaries
 
 C−1/C/C+1, loops, expensive integer and rejected allocation before work.
 
 **Acceptance:** Record reviewed decision/version, independent expected outcome and actual evidence for the specified positive/boundary/failure cases. Keep open until verified.
+
+##### 17.2.4.1. Test straight-line budget C−1/C/C+1
+
+Exact expected counters, no uncharged operation on failure.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 17.2.4.2. Test backward branch fuel
+
+Infinite loop trapped by shared budget; no zero-cost cycle.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 17.2.4.3. Test dynamic large integer and collection cost
+
+Flat dispatch insufficient; charge size and preflight memory.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
+##### 17.2.4.4. Test nested budget and failed charge
+
+No child reset/refund loophole, cleanup and fresh next invocation.
+
+**Acceptance:** Record independent expected outcome, exact approved decision/version and actual boundary or failure evidence before checking.
+
 
 #### 17.2.5. Test memory and depth boundaries
 
