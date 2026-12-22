@@ -1,5 +1,14 @@
 # Development rules
 
+## Current assignment and handoff
+
+Read [RULES.md](RULES.md) and [GOAL.md](GOAL.md) before selecting work. For a file-driven `/goal`, use the named outcomes to limit roadmap selection. Follow explicit owner requests independently. An idle goal authorizes no backlog work.
+
+Separate inspection from execution. Use isolated fixtures and record zero-call counters for operations that must have no side effects.
+
+On every resume compare remote main, your working revision and existing evidence. Record the next unmet check before yielding. Preserve the goal on failure or interruption. For a supporting goal, return results to its coordinator and keep the parent thread active. For a standalone goal, verify the reset on main before marking the Codex goal complete.
+
+
 Review the Git history, local changes, relevant source section and roadmap acceptance criteria before starting. Verify directly related code, tests and documentation together. Commit each completed, meaningful change with a concise English Conventional Commits message. Exclude temporary output and secrets.
 
 Use a dedicated branch for substantial development. Record relevant test and build results before opening a pull request. Respect branch protections and preserve the detailed commit history. Rewriting history requires an explicit user request or repository policy.
