@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: LGPL-3.0-only
 """DDM-01-R inspection model only. No production runtime adapter exists."""
 import unittest
 from dataclasses import dataclass

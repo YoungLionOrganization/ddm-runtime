@@ -16,3 +16,7 @@ Consider a record that refers to an integer function named `add`. Opening the re
 - Use the [contribution instructions](AGENTS.md) when changing a runtime contract.
 
 The shared format specification owns wire-level decisions. The core reader owns parsing, and the conformance repository owns reusable test vectors. Runtime development is Phase 10 of the program. Early specification work defines how a reader can preserve and inspect function metadata before a runtime is available. [Program roadmap](https://github.com/YoungLionOrganization/ddm-spec/blob/main/ROADMAP-PROGRAM.md) · [Core reader](https://github.com/YoungLionOrganization/ddm-core) · [Conformance suite](https://github.com/YoungLionOrganization/ddm-conformance)
+
+## License
+
+This revision is licensed under the [GNU Lesser General Public License v3.0 only](LICENSE) (`LGPL-3.0-only`), except where separately noted. The LGPL incorporates the [GNU GPL v3](COPYING). Include both texts when redistributing this project.

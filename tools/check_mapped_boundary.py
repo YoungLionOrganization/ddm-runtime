@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: LGPL-3.0-only
 """DDM-02-R. Inspect a local DDM-02-C report against caller-pinned revisions."""
 import argparse
 import copy
